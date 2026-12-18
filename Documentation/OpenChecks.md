@@ -1,11 +1,13 @@
 # Remaining checks
 
-The 26 November colour-corrected author calculation now closes its ordinary QQ general-gauge, mass/scaleless and finite/IR/branch checks within the declared domain. See [the completed validation](ColourCorrectedValidation.md). The original broader research list below is historical; it must not be read as the outstanding-check list of that completed certificate. Independent derivation of the full graph inventory, all-parameter extensions and PT/background-field completeness remain separate research tasks.
+The source reorganization preserves the physical formulas and the existing audit conclusions. It does not complete the following physics calculations:
 
 - An independent graph-by-graph correspondence for the complete mixed-field sum, including symmetry factors and ghost signs.
-- General-gauge cancellation for the entire conventional amplitude, including the vertex and box remainders.
-- Complete regulator-tadpole and small-mass bubble-region matching in the declared order of dimensional and mass limits.
-- A fresh full finite-part, branch and IR-domain verification for the current calculation source.
+- General-gauge cancellation outside the dev calculation's checked Nf=2 spacelike, positive-parameter domain or for a different source/model snapshot.
+- Regulator-region matching outside the dev calculation's stated domain and native branch prescription.
+- An independent absolute finite-part and branch/IR-domain audit beyond the gauge-difference identities established in dev.
+
+The 2026-12-18 checked [PRD revision calculation](IntegratedRegulatorLimit.md) closes the current colour-corrected Nf=2 gauge-difference check on its stated domain: the eight retained hard coefficients vanish at symbolic D, the explicit soft terms cancel before epsilon expansion, and the remaining mixed/NAV/box regions are controlled. Its 15 source-bound checks, including the exact-master mixed remainder control, also establish the corresponding amplitude-level MSbar statement. This is an integrated-limit result, not a replacement of production certification flags or the historical 1.1.2 archive. The independent graph inventory and extensions listed above remain separate tasks.
 
 The known local restoration-cache and graph-evaluation boundary findings have now been addressed as described below. These corrections do not complete the physics calculations above.
 

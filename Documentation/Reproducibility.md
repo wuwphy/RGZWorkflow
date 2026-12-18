@@ -62,3 +62,7 @@ Automatic amplitude input, including the default audit reader, checks both ident
 - Remove the nested Dynamic from self-preparation monitoring. The adapter is outside Kernel to preserve interrupted-task source fingerprints. Physics formulas and certification flags are unchanged.
 
 In an existing stopped kernel, load `Tools/SelfPreparationResume.wl`, then repeat the same preparation command. No kernel restart or cache deletion is required. The new release loads the adapter automatically through `RGZWorkflow.wl`.
+
+## Integrated regulator limit in 1.1.3
+
+After the fixed-gauge audits, save the input selection in Diagnostics section 7 and quit the kernel. Sections 8–12 initialize Work in a fresh FeynCalc kernel without restoring Session. The selected native files, not a fixed author path, supply the representative row and the general-gauge calculation. See [the derivation](IntegratedRegulatorLimit.md). Results remain in Work and do not replace the production certificate. No complete 1.1.3 amplitude rerun is claimed by the source release alone.

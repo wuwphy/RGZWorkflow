@@ -32,3 +32,5 @@ The physics-first source organization adds direct assembly regressions to `QQSca
 
 The zero-temperature scope cleanup removes two Core.wlt tests for the deleted generic developer registry. Physics, loading, continuation and reconstruction tests remain. The two clean notebooks contain no calls to the removed optional interfaces.
 
+
+`IntegratedRegulatorLimit.wls` checks the conjugate-pole quotient and its Laurent expansion, the scaleless read/write convention, explicit current-run path selection, AV dependency failure propagation and preservation of prior evidence. It does not recompute the full native graph sum or certify the complete release-labelled amplitude.

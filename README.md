@@ -1,10 +1,10 @@
-# RGZWorkflow 1.1.2
+# RGZWorkflow 1.1.3
 
 Wolfram Language source package for tree-level and one-loop quark scattering in the refined Gribov–Zwanziger (RGZ) framework at zero temperature. The implemented process is distinct-flavour scattering with massless external quarks, including the complete mixed-field self-energy insertion, vertex corrections, box diagrams and external-leg residues.
 
 Companion paper: [*Gauge-parameter cancellation and finite form factors in one-loop quark scattering in the refined Gribov-Zwanziger framework* — arXiv:2610.38463](https://arxiv.org/abs/2610.38463).
 
-[![Version 1.1.2 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24564596.svg)](https://doi.org/10.5281/zenodo.24564596) [![All versions DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23724291.svg)](https://doi.org/10.5281/zenodo.23724291)
+[![All versions DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23724291.svg)](https://doi.org/10.5281/zenodo.23724291)
 
 *If you use RGZWorkflow in your research, please cite the accompanying paper and the Zenodo DOI.* [Copy BibTeX](#citation).
 
@@ -29,7 +29,7 @@ The [calculation guide](Documentation/Calculation.md) explains the physical sum 
 Install the [external dependencies](Documentation/Installation.md), then use the two input-only notebooks:
 
 1. **[Start Here](<Examples/RGZWorkflow — Start Here.nb>)**: export the actual model in a fresh FeynRules kernel; restart in a separate FeynCalc kernel for tree checks, mixed matrices, the bare amplitude and form factors. Continue with the independent general-gauge check and restore/save the fixed-gauge task.
-2. **[Diagnostics](<Examples/RGZWorkflow — Diagnostics.nb>)**: recover the fixed-gauge task and assembled amplitude, then run UV/IR separation, MSbar, ordered mass-limit and weighted-coverage audits, finite reconstruction and conditional certification. Stop if a prerequisite fails.
+2. **[Diagnostics](<Examples/RGZWorkflow — Diagnostics.nb>)**: sections 1–7 recover the fixed-gauge task and run UV/IR, MSbar, mass/coverage and finite checks. Save its explicit source selection, then restart before sections 8–12 for the finite-M Ward, hard/soft-region and integrated-limit derivation. Stop if a prerequisite fails.
 
 Use a fresh kernel and a separate Work directory for a new release calculation. The [reproduction instructions](Documentation/Reproducibility.md) and [renormalization conventions](Documentation/QuarkRenormalization.md) give the order of operations, limit prescriptions and interpretation of the results.
 
@@ -44,7 +44,7 @@ For a small derivation before the full run, follow the [quark-bubble walkthrough
 | Version 1.1.1 | [10.5281/zenodo.24470745](https://doi.org/10.5281/zenodo.24470745) |
 | Version 1.1.0 | [10.5281/zenodo.24212586](https://doi.org/10.5281/zenodo.24212586) |
 
-Use the version DOI for reproducible citations of a specific calculation; use the concept DOI when referring to the project across versions. The software BibTeX below identifies version 1.1.2 using its version-specific DOI. The 1.1.0 DOI above remains historical.
+The version DOI for 1.1.3 has not yet been assigned. The DOIs above identify historical releases or the project as a whole. Do not cite the 1.1.2 DOI as the DOI of 1.1.3. The software BibTeX below uses the 1.1.3 release URL until its DOI is available.
 
 ```bibtex
 @article{Wu2026RGZ,
@@ -60,15 +60,22 @@ Use the version DOI for reproducible citations of a specific calculation; use th
 @software{Wu2026RGZWorkflow,
   author    = {Wu, Wan},
   title     = {RGZWorkflow},
-  version   = {1.1.2},
+  version   = {1.1.3},
   year      = {2026},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.24564596},
-  url       = {https://github.com/wuwphy/RGZWorkflow/releases/tag/v1.1.2}
+  url       = {https://github.com/wuwphy/RGZWorkflow/releases/tag/v1.1.3}
 }
 ```
 
-## Corrections in 1.1.1 and 1.1.2
+## New in 1.1.3
+
+The two notebooks now separate the physical calculation from its independent integrated-regulator-limit derivation. Start Here obtains the conventional bare amplitude and D-dimensional form factors. Diagnostics 1–7 handles the fixed-gauge poles, MSbar and audits; Diagnostics 8–12 continues, in a fresh kernel, through a representative analytic row, eight diagram classes, native finite-M Ward checks, retained hard coefficients, soft-region cancellation and the general-gauge amplitude-level MSbar conclusion.
+
+The optional [integrated-limit tool](Tools/IntegratedRegulatorLimit.wl) uses the actual job and result paths saved by this run. It recomputes box colour/routing evidence rather than relying on undistributed author records. All generated files remain inside `Work/`. There is no third required revision notebook, no saved notebook output in this source distribution, and no new PT/background-field or effective-charge continuation research.
+
+The checked Nf=2 calculation establishes the gauge-difference result on its stated domain, including separately distinguished UV/IR gauge poles and integration before M→0. The mixed-master remainder is controlled using the exact dimensional two-point representation and independently audited coefficient bounds; the final source-linked summary passes all 15 checks. This result does not establish finite-M gauge independence, all off-shell counterterms or a freshly certified 1.1.3 full amplitude. See [the derivation and domain](Documentation/IntegratedRegulatorLimit.md), [release notes](Documentation/Release-1.1.3.md) and the validation report attached to the GitHub release.
+
+## Corrections inherited from 1.1.1 and 1.1.2
 
 These are two separate sign corrections with different consequences for the ordinary one-loop QQ amplitude. Version 1.1.2 includes the 1.1.1 correction.
 
@@ -90,7 +97,7 @@ The author confirms that the current results have now been recomputed and valida
 - **Self-preparation and resumption:** [SelfPreparationResume.wl](Tools/SelfPreparationResume.wl) selects one checkpoint input before hashing, reuses verified completed mass-limit sums, and correctly reads the `QQBeforeGauge["QQ"]` snapshot. Read/validation failures propagate, and fallback shares the remaining total time budget. These changes avoid unnecessary matrix replay without changing physical formulas or declaring unfinished results complete.
 - **Progress display:** self-preparation removes a nested `Dynamic` and reports selection, hashing, cache reads and result checks separately. The root loader loads the adapter automatically; existing stopped sessions can load the helper explicitly and resume.
 - **Examples:** Start Here and Diagnostics cover the ordinary QQ calculation. Newly developed PT/effective-charge tools and the PT Ward notebook are excluded from this source revision; existing PT interfaces inherited from 1.1.1 remain available.
-- **Validation and packaging:** The reduced QQ distribution passed 31/31 process regressions and 3/3 Python release-tool tests. The initial package passed 32 checks, including the now-excluded optional PT example; its historical report is retained separately. The release includes compact evidence and source correspondence; source-level regressions and full physical certification have distinct scopes. Public calculation interfaces are retained.
+- **Validation and packaging:** The earlier reduced QQ snapshot passed 31/31 process regressions and 3/3 Python release-tool tests. Those results are historical, not a rerun of every test against the final 1.1.3 snapshot. The current release adds nine targeted pole-accounting regressions, notebook/source validation and the source-linked integrated-limit checks; see the attached validation report for their exact scope. The initial package passed 32 checks, including the now-excluded optional PT example; its historical report is retained separately. The release includes compact evidence and source correspondence; source-level regressions and full physical certification have distinct scopes. Public calculation interfaces are retained.
 
 Use an **empty `Work/`** for a new release run. Do not copy earlier caches or `Session.wxf`; rerun Start Here sections 1–7 and Diagnostics. Keep FeynRules and FeynCalc in separate kernels. Start Here no longer contains section 8, the author-electronic-reference comparison; the historical table and reader remain available explicitly. See [the complete 1.1.2 notes](Documentation/Release-1.1.2.md) and [change history](CHANGELOG.md).
 
@@ -130,7 +137,7 @@ python3 Tools/check_release.py
 python3 Tools/build_release.py
 ```
 
-Checks use isolated work directories. `--suite core` needs no external physics packages; `--suite algebra` additionally needs FeynCalc/FeynArts. The release builder targets `artifacts/RGZWorkflow-1.1.2.zip`; preserve the published archive when packaging unreleased changes.
+Checks use isolated work directories. `--suite core` needs no external physics packages; `--suite algebra` additionally needs FeynCalc/FeynArts. The release builder targets `artifacts/RGZWorkflow-1.1.3.zip`; preserve the published archive when packaging unreleased changes.
 
 [GPL-3.0-or-later](LICENSE); full text in [COPYING](COPYING). External software is installed separately; see [attribution](THIRD_PARTY.md) and [citation](CITATION.cff).
 

@@ -1,15 +1,8 @@
-# Runnable examples
+# Two calculation notebooks
 
-Start with the [quark-bubble walkthrough](../Documentation/QuarkBubbleWalkthrough.md) and its [runnable script](QuarkBubble.wls) for one field pair and sector. It creates temporary work and exposes every intermediate mathematical object.
+- [Start Here](<RGZWorkflow — Start Here.nb>): action and rules, tree checks, mixed matrix, conventional bare QQ amplitude and D-dimensional form factors. Sections 6–7 independently check the M=0 bare gauge difference and restore the fixed-gauge job.
+- [Diagnostics](<RGZWorkflow — Diagnostics.nb>): sections 1–7 cover the fixed-gauge UV/IR, MSbar, mass/coverage and finite checks. Save the explicit input selection, then restart before sections 8–12: representative row and diagram classes → finite-M Ward relations → hard coefficients → soft regions → integrated M→0 and distinguished-pole conclusion.
 
-Read [the calculation](../Documentation/Calculation.md) for the physical terms, conventions and source-reading order.
+Both notebooks are input-only, use Work, and load FeynRules and FeynCalc in separate kernels. See [the integrated-limit derivation](../Documentation/IntegratedRegulatorLimit.md) for scope and source selection. A zero hard gauge difference alone is insufficient to justify integration before the regulator limit. The optional derivation does not upgrade production certificate flags.
 
-- [Start Here](<RGZWorkflow — Start Here.nb>): native export; fresh-kernel tree checks; mixed matrices; bare amplitude; pure-loop form factors; an optional current-model symbolic gauge difference. Sections 1-5 are the main bare-amplitude calculation.
-- [Diagnostics](<RGZWorkflow — Diagnostics.nb>): scoped pole/MSbar, identity and progress diagnostics. No blanket verified-S-matrix claim.
-
-
-Both notebooks contain input cells only. Repeated project loading marks the required session boundary, not permission to load FeynRules and FeynCalc together. Absolute local paths and old saved output are removed. Computation may take substantial time; timeouts preserve compatible completed checkpoints. See [installation](../Documentation/Installation.md) and [scope](../Documentation/ModelAndScope.md).
-
-The [ghost and mixed walkthrough](../Documentation/GhostAndMixedExamples.md) accompanies [GhostBubble.wls](GhostBubble.wls) and [MixedTadpole.wls](MixedTadpole.wls). These add independent U-ghost, auxiliary-index, non-diagonal and pole-integral checks to the quark example.
-
-The release notebooks use `Work/`. Version 1.1.2 verifies and, when needed, corrects the known FeynCalc colour-contraction rule during `RGZLoadFeynCalc[]`. Use an empty release Work directory and do not copy caches or sessions from earlier versions. See [the correction](../Documentation/ColourCorrection.md).
+Start with the [quark bubble](../Documentation/QuarkBubbleWalkthrough.md) or the [ghost and mixed examples](../Documentation/GhostAndMixedExamples.md) for small independent tensor and integral checks. No new PT continuation research is included in this release.

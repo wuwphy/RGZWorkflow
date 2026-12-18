@@ -2,16 +2,15 @@ cff-version: 1.2.0
 message: "Please cite this software release and the external physics/software references used."
 type: software
 title: RGZWorkflow
-version: 1.1.2
-doi: 10.5281/zenodo.24564596
-date-released: "2026-11-26"
+version: 1.1.3
+date-released: "2026-12-18"
 license: GPL-3.0-or-later
 authors:
   - family-names: Wu
     given-names: Wan
 repository-code: https://github.com/wuwphy/RGZWorkflow
-abstract: "RGZ tree and one-loop quark-scattering workflow. Version 1.1.2 corrects affected SUNF colour contractions; the corrected author workflow passed declared-domain certification; its original source fingerprints and correspondence to this release are documented."
-url: https://github.com/wuwphy/RGZWorkflow/releases/tag/v1.1.2
+abstract: "Conventional Nf=2 RGZ one-loop quark-scattering workflow, including source-selected integrated-regulator-limit checks. Historical author evidence is separate from a fresh run of this version."
+url: https://github.com/wuwphy/RGZWorkflow/releases/tag/v1.1.3
 identifiers:
   - type: doi
     value: 10.5281/zenodo.23724291

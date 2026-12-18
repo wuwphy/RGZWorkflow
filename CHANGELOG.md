@@ -1,5 +1,17 @@
 # Changes
 
+## 1.1.3 — 2026-12-18
+
+- Integrate the regulator-limit derivation into the two main notebooks, with explicit current-run inputs and a fresh-kernel boundary.
+- Correct AV cache-loading dependencies, last-attempt evidence binding and the hard-check return; preserve scaleless masters throughout retained calculations.
+- Recompute box colour/routing evidence and preserve native mixed-source metadata when preparing NAV snapshots.
+- Retain the 1.1.1/1.1.2 corrections and conventional amplitude formulas. No new PT continuation research or fresh full-amplitude certificate.
+- Add independent mixed/NAV pole extraction, all-angle NAV/box bounds and the Landau regulator-reference check.
+- Control mixed-master remainders using exact dimensional endpoint expansions, raw coefficient bounds and dimensional-pole separation. The final summary requires this evidence.
+- Reject empty class-pole tables; recompute the projection difference and recover complete source-matched tables without rerunning diagrams.
+- Replace long notebook dumps with static summaries while retaining full expressions in result files.
+- See [complete release notes](Documentation/Release-1.1.3.md).
+
 ## RGZWorkflow 1.1.2 - 26 November 2026
 
 - Correct the duplicated FeynCalc SUNF contraction rule in the current kernel during `RGZLoadFeynCalc[]`, including command-line use. Verify four colour identities before proceeding; preserve the installed dependency files.

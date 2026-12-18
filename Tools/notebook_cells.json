@@ -1,0 +1,702 @@
+{
+  "RGZWorkflow — Start Here.nb": [
+    [
+      "Title",
+      "RGZWorkflow 1.1.3 — Start Here"
+    ],
+    [
+      "Text",
+      "Main calculation: exported action and rules → tree checks → mixed one-loop matrix → complete bare QQ amplitude → D-dimensional form factors. Version 1.1.3. The current model has two dynamical quark flavours and massless distinct-flavour external quarks. Start in a fresh kernel. Renormalization, representative analytic rows, separated poles and the integrated regulator limit belong to Diagnostics."
+    ],
+    [
+      "Section",
+      "1 - FeynRules: export the actual model"
+    ],
+    [
+      "Text",
+      "Run in a fresh kernel. Install FeynRules externally and set RGZ_FEYNRULES_DIRECTORY if needed. Keep FeynCalc in a separate kernel."
+    ],
+    [
+      "Input",
+      "project = ParentDirectory[NotebookDirectory[]]; Get[FileNameJoin[{project, \"RGZWorkflow.wl\"}]]; "
+    ],
+    [
+      "Input",
+      "initialization = RGZInitialize[FileNameJoin[{project, \"Work\"}], \"Display\" -> \"Compact\"]; RGZReport[initialization]; If[FailureQ[initialization], Abort[]]; "
+    ],
+    [
+      "Input",
+      "FR$Parallel = False; RGZReport[RGZLoadFeynRules[]]; "
+    ],
+    [
+      "Input",
+      "RGZReport[RGZTreeBenchmark[60]]; "
+    ],
+    [
+      "Input",
+      "RGZReport[RGZExtractTree[300]]; "
+    ],
+    [
+      "Input",
+      "RGZReport[RGZExportVertices[300]]; "
+    ],
+    [
+      "Input",
+      "RGZReport[RGZExtraTreeAudit[120]]; "
+    ],
+    [
+      "Input",
+      "RGZReport[RGZOneLoopCoverage[300]]; "
+    ],
+    [
+      "Section",
+      "2 - Restart the kernel: FeynCalc and tree checks"
+    ],
+    [
+      "Text",
+      "Quit the kernel using the menu, then reload below. The 69-entry report covers the original mixed matrix and FP connections; it does not independently validate every free propagator. All vertices includes eta and quark interactions."
+    ],
+    [
+      "Input",
+      "project = ParentDirectory[NotebookDirectory[]]; Get[FileNameJoin[{project, \"RGZWorkflow.wl\"}]]; "
+    ],
+    [
+      "Input",
+      "initialization = RGZInitialize[FileNameJoin[{project, \"Work\"}], \"Display\" -> \"Compact\"]; RGZReport[initialization]; If[FailureQ[initialization], Abort[]]; "
+    ],
+    [
+      "Input",
+      "RGZReport[RGZLoadFeynCalc[]]; "
+    ],
+    [
+      "Text",
+      "Verify the colour contractions before continuing. This changes only the current kernel, never the installed FeynCalc files."
+    ],
+    [
+      "Input",
+      "Get[FileNameJoin[{project, \"Tools\", \"FeynCalcColourCorrection.wl\"}]]; colourCheck = rgzFeynCalcColourCorrection[]; If[FailureQ[colourCheck], Print[colourCheck]; Abort[]]; Print[colourCheck]; "
+    ],
+    [
+      "Input",
+      "RGZReport[RGZCheckPropagators[300]]; "
+    ],
+    [
+      "Input",
+      "RGZReport[RGZCheckExtraPropagators[]]; RGZReport[RGZCheckOneLoopCoverage[]]; "
+    ],
+    [
+      "Input",
+      "RGZReport[RGZCheckVertices[60, \"IDs\" -> All]]; "
+    ],
+    [
+      "Input",
+      "RGZReport[RGZCheckOrders[60, \"IDs\" -> All, \"Mode\" -> \"Compare\"]]; "
+    ],
+    [
+      "Section",
+      "3 - Complete mixed matrix"
+    ],
+    [
+      "Text",
+      "This step may take a long time. Model enumeration includes bosons, all ghost families and two closed quark flavours. Do not add another eta loop. After interruption, reuse only completed checkpoints with matching fingerprints."
+    ],
+    [
+      "Input",
+      "RGZReport[RGZMonitor[RGZMixedComputeAll[12000]]]; "
+    ],
+    [
+      "Input",
+      "RGZReport[RGZMixedResult[1200]]; RGZReport[RGZSave[]]; "
+    ],
+    [
+      "Section",
+      "4 - Complete bare amplitude"
+    ],
+    [
+      "Text",
+      "Continue only after all stages succeed. A bare amplitude alone is not a finite, verified S matrix."
+    ],
+    [
+      "Input",
+      "RGZReport[RGZQQStart[600, \"Gauge\" -> 0, \"RegulatorMass\" -> 0]]; "
+    ],
+    [
+      "Input",
+      "RGZReport[RGZQQPrepareSelf[1800, \"TotalSeconds\" -> 14400]]; "
+    ],
+    [
+      "Input",
+      "RGZReport[RGZQQRunPart[\"AV1\", 1800]]; "
+    ],
+    [
+      "Input",
+      "RGZReport[RGZQQRunPart[\"AV2\", 1800]]; "
+    ],
+    [
+      "Input",
+      "RGZReport[RGZQQRunPart[\"Box1\", 1800]]; "
+    ],
+    [
+      "Input",
+      "RGZReport[RGZQQRunPart[\"Box2\", 1800]]; "
+    ],
+    [
+      "Input",
+      "RGZReport[RGZQQRunPart[\"NAV1\", 1800]]; "
+    ],
+    [
+      "Input",
+      "RGZReport[RGZQQRunPart[\"NAV2\", 1800]]; "
+    ],
+    [
+      "Input",
+      "qqSummary = RGZQQAmplitude[]; RGZReport[qqSummary]; If[ !FailureQ[qqSummary], qqResult = RGZResult[\"QQAmplitude\"]]; "
+    ],
+    [
+      "Section",
+      "5 - Tree and pure one-loop form factors"
+    ],
+    [
+      "Text",
+      "Organize the D-dimensional color-spin structures first. Keep evanescent terms; do not remove them with four-dimensional Fierz identities. Successful reconstruction does not prove basis independence or minimality."
+    ],
+    [
+      "Input",
+      "RGZReport[RGZQQFormFactors[1200, \"LoopOrder\" -> 0, \"CoefficientSeconds\" -> 30]]; qqTreeFF = RGZResult[\"QQFormFactors\"]; "
+    ],
+    [
+      "Input",
+      "RGZReport[RGZQQFormFactors[1200, \"LoopOrder\" -> 1, \"CoefficientSeconds\" -> 30]]; qqOneLoopFF = RGZResult[\"QQFormFactors\"]; "
+    ],
+    [
+      "Input",
+      "If[AssociationQ[qqOneLoopFF], KeyTake[qqOneLoopFF, {\"LoopOrder\", \"ReconstructionVerified\", \"SpinBasisIndependent\", \"File\"}]]"
+    ],
+    [
+      "Subsection",
+      "Reading the analytic result"
+    ],
+    [
+      "Text",
+      "The form-factor packet contains the D-dimensional colour/spin coefficients of the bare amplitude. The paper convention is C8=(Cx−Cd/N)/2, so F8=2 Fx. Keep D symbolic. The finite octet/first-spin row, its counterterm and class-by-class pole accounting are displayed together in Diagnostics section 9, after UV/IR and MSbar have been computed."
+    ],
+    [
+      "Section",
+      "6 - Independent check: general gauge difference"
+    ],
+    [
+      "Text",
+      "This is the independent M=0 bare gauge-difference check. It does not distinguish a discarded scaleless UV pole from its IR partner and does not prove that integration commutes with M→0. Diagnostics sections 8–12 provide that separate finite-regulator derivation. Do not replace this calculation by an assumed zero."
+    ],
+    [
+      "Text",
+      "The bare amplitude and form factors are available after section 5. Continue here for the independent general-gauge check; UV/IR and MSbar are in Diagnostics. Recompute this check without assuming a zero result. Compare symbolic alpha with reference gauge 1. See the documentation for parameter domains and IR prescriptions. Nonzero redundant coefficients, unreduced integrals and timeouts need further diagnosis."
+    ],
+    [
+      "Input",
+      "RGZReport[RGZQQGaugeStart[600]]; "
+    ],
+    [
+      "Input",
+      "symbolicJob=RGZResult[\"QQ\"]; If[!AssociationQ[symbolicJob],Abort[]]; Put[KeyTake[symbolicJob,{\"Directory\",\"Fingerprint\",\"Gauge\",\"RegulatorMass\"}],FileNameJoin[{project,\"Work\",\"Results\",\"SymbolicGaugeJob.wl\"}]];"
+    ],
+    [
+      "Input",
+      "Get[FileNameJoin[{project, \"Tools\", \"SelfPreparationResume.wl\"}]]; selfPreparation = Block[{$Notebooks = False}, RGZQQGaugePrepareSelf[1800, \"TotalSeconds\" -> 14400]]; RGZReport[selfPreparation]; "
+    ],
+    [
+      "Input",
+      "RGZReport[RGZQQGaugeEarlyPrepare[600, \"ReferenceGauge\" -> 1]]; "
+    ],
+    [
+      "Input",
+      "RGZReport[RGZQQGaugeEarlyCheck[12000, \"ReferenceGauge\" -> 1, \"TensorSeconds\" -> 600, \"CoefficientSeconds\" -> 120, \"ReduceTensorIntegrals\" -> True]]; "
+    ],
+    [
+      "Input",
+      "gaugePacket = RGZResult[\"QQGaugeEarly\"]; gaugeFile = If[AssociationQ[gaugePacket], Lookup[gaugePacket, \"File\", Missing[\"NotComputed\"]], Missing[\"NotComputed\"]]; "
+    ],
+    [
+      "Section",
+      "7 - Restore the fixed-gauge job and save"
+    ],
+    [
+      "Input",
+      "RGZReport[RGZQQGaugeRestore[]]; RGZReport[RGZSave[]]; "
+    ],
+    [
+      "Text",
+      "The restore invalidates derived diagnostics. Keep gaugeFile and pass it explicitly to certification. Continue with section 3 of Diagnostics in this kernel, or save and restore the compatible fixed-gauge job. Rebuild UV/IR and MSbar after restoring. RGZSave saves a workflow packet rather than the entire kernel."
+    ]
+  ],
+  "RGZWorkflow — Diagnostics.nb": [
+    [
+      "Title",
+      "RGZWorkflow 1.1.3 — Diagnostics"
+    ],
+    [
+      "Text",
+      "Reading order: sections 1–7 diagnose and save the fixed Landau/M=0 calculation. Sections 8–12 then derive the general-gauge, separated-pole and integrated M→0 statements in a fresh, isolated FeynCalc kernel. The latter are dev research evidence, not inputs that upgrade the production certificate. The evaluated development history is not part of the source distribution. These notebooks contain no saved calculation outputs."
+    ],
+    [
+      "Text",
+      "Continue in the FeynCalc kernel used by Start Here after its fixed-gauge restore. Run section 1, then section 3 onward. Section 2 is only for a fresh kernel. Valid completed checkpoints are reused; failures and timeouts remain incomplete evidence."
+    ],
+    [
+      "Section",
+      "1 - Load the package and audit runtime"
+    ],
+    [
+      "Input",
+      "project = ParentDirectory[NotebookDirectory[]]; If[MemberQ[$Packages, \"RGZWorkflow`\"], Get[FileNameJoin[{project, \"Tools\", \"DiagnosticsCompatibility.wl\"}]], Get[FileNameJoin[{project, \"RGZWorkflow.wl\"}]]]; Get[FileNameJoin[{project, \"Tools\", \"WeightedAuditResume.wl\"}]]; If[MemberQ[$Packages, \"FeynCalc`\"], initialization = RGZInitialize[FileNameJoin[{project, \"Work\"}], \"Display\" -> \"Compact\"]; RGZReport[initialization]; If[FailureQ[initialization], Abort[]]; Get[FileNameJoin[{project, \"Tools\", \"FeynCalcColourCorrection.wl\"}]]; colourCheck = rgzFeynCalcColourCorrection[]; If[FailureQ[colourCheck], Print[colourCheck]; Abort[]]; Print[colourCheck]; ]; "
+    ],
+    [
+      "Section",
+      "2 - Fresh kernel only: initialize and restore"
+    ],
+    [
+      "Text",
+      "Skip this section when continuing in the existing Start Here kernel. The root loader and runtime adapters install the guarded execution helper automatically."
+    ],
+    [
+      "Input",
+      "Get[FileNameJoin[{project, \"Tools\", \"DiagnosticsCompatibility.wl\"}]]; initialization = RGZInitialize[FileNameJoin[{project, \"Work\"}], \"Display\" -> \"Compact\"]; RGZReport[initialization]; If[FailureQ[initialization], Abort[]]; loaded = RGZLoadFeynCalc[]; RGZReport[loaded]; If[FailureQ[loaded], Abort[]]; Get[FileNameJoin[{project, \"Tools\", \"FeynCalcColourCorrection.wl\"}]]; colourCheck = rgzFeynCalcColourCorrection[]; If[FailureQ[colourCheck], Print[colourCheck]; Abort[]]; Print[colourCheck]; RGZReport[RGZRestore[]]; Get[FileNameJoin[{project, \"Tools\", \"WeightedAuditResume.wl\"}]]; "
+    ],
+    [
+      "Input",
+      "RGZReport[RGZQQStart[600, \"Gauge\" -> 0, \"RegulatorMass\" -> 0]]; RGZReport[RGZQQAmplitude[]]; "
+    ],
+    [
+      "Section",
+      "3 - Source form factors, UV/IR and MSbar"
+    ],
+    [
+      "Text",
+      "Run these cells in order. Valid source-bound caches are reused. The MSbar and finite results are representations; complete mass and graph-weighted evidence remains necessary for certification."
+    ],
+    [
+      "Input",
+      "rgzDiagnosticRun[\"LoopFF\", RGZQQFormFactors[1200, \"LoopOrder\" -> 1, \"CoefficientSeconds\" -> 30], {}, Lookup[#1, \"Status\", None] === \"Complete\" & ]; "
+    ],
+    [
+      "Input",
+      "rgzDiagnosticRun[\"Helpers\", RGZLoadFeynHelpers[], {}, Lookup[#1, \"Status\", None] === \"FeynHelpersLoaded\" & ]; "
+    ],
+    [
+      "Input",
+      "rgzDiagnosticRun[\"UVIR\", RGZQQUVIR[1200, \"IntegralSeconds\" -> 30, \"CoefficientSeconds\" -> 30], {\"LoopFF\", \"Helpers\"}, Lookup[#1, \"Status\", None] === \"RepresentedPoleAnalysis\" && TrueQ[Lookup[Lookup[#1, \"Statistics\", Association[]], \"CompleteRepresentedUV\", False]] && TrueQ[Lookup[Lookup[#1, \"Statistics\", Association[]], \"CompleteRepresentedIR\", False]] & ]; "
+    ],
+    [
+      "Input",
+      "rgzDiagnosticRun[\"Scaleless\", RGZQQScalelessLedger[1200], {\"LoopFF\"}, Lookup[#1, \"Status\", None] === \"RawScalelessCoreLedger\" & ]; "
+    ],
+    [
+      "Input",
+      "rgzDiagnosticRun[\"PVLedger\", RGZQQPVUVIRLedger[1200], {\"LoopFF\"}, AssociationQ[#1] & ]; "
+    ],
+    [
+      "Input",
+      "RGZReport[RGZQQMSbarCounterterms[]]; "
+    ],
+    [
+      "Input",
+      "rgzDiagnosticRun[\"MSbar\", RGZQQMSbar[1200], {\"UVIR\", \"Scaleless\"}, Lookup[#1, \"Status\", None] === \"MSbarFiniteRepresentation\" & ]; "
+    ],
+    [
+      "Section",
+      "4 - Ordered mass and graph-weighted audits"
+    ],
+    [
+      "Text",
+      "Use the current model manifest and fixed Landau/M0 job. The unit inventory supplements the graph-weighted coverage check. The weighted limits are 144000 seconds overall, 12000 per graph and 600 per integral; they are ceilings, not predicted runtimes. Source-bound T/L assembly prefixes and completed components allow interrupted audits to resume. Supported scalar numerators are checked by exact full-D identities; unsupported cases retain the original replay."
+    ],
+    [
+      "Input",
+      "matrixState = RGZMixedStart[]; matrixManifest = If[AssociationQ[matrixState], FileNameJoin[{matrixState[\"CacheDirectory\"], \"matrix_job.wl\"}], Missing[\"MatrixRequired\"]]; RGZReport[matrixState]; fixedJobForAudit = RGZResult[\"QQ\"]; fixedJobFile = If[AssociationQ[fixedJobForAudit] && Lookup[fixedJobForAudit, \"Gauge\", None] === 0 && Lookup[fixedJobForAudit, \"RegulatorMass\", None] === 0 && StringQ[Lookup[fixedJobForAudit, \"Directory\", None]], FileNameJoin[{fixedJobForAudit[\"Directory\"], \"job.wxf\"}], Missing[\"FixedLandauTaskRequired\"]]; "
+    ],
+    [
+      "Input",
+      "rgzDiagnosticRun[\"MixedUnits\", RGZQQMixedUVIRLedger[3600, \"MatrixManifest\" -> matrixManifest, \"IntegralSeconds\" -> 120], {\"MSbar\"}, AssociationQ[#1] & ]; "
+    ],
+    [
+      "Input",
+      "rgzDiagnosticRun[\"MassTadpoles\", RGZQQMassLimitLedger[7200, \"CoefficientSeconds\" -> 900], {\"MSbar\"}, Lookup[#1, \"Status\", None] === \"MassLimitOrderAudit\" & ]; "
+    ],
+    [
+      "Text",
+      "If retrying the region cell after running mass completion, first rerun MassTadpoles to restore the original ledger as the active input. That preserves the same region checkpoint key."
+    ],
+    [
+      "Input",
+      "rgzDiagnosticRun[\"MassRegions\", RGZQQMassRegionMatch[7200, \"CoefficientSeconds\" -> 900], {\"MassTadpoles\"}, Lookup[#1, \"Status\", None] === \"RegionCorrectionsCancel\" & ]; "
+    ],
+    [
+      "Input",
+      "rgzDiagnosticRun[\"RawMass\", RGZQQRawMassPoleAudit[7200, \"CoefficientSeconds\" -> 900], {\"MassTadpoles\"}, TrueQ[Lookup[#1, \"AllPairsWithinBound\", False]] & ]; "
+    ],
+    [
+      "Input",
+      "rgzDiagnosticRun[\"Weighted\", RGZQQWeightedUVIRLedger[144000, \"JobFile\" -> fixedJobFile, \"MatrixManifest\" -> matrixManifest, \"IntegralSeconds\" -> 600, \"GraphSeconds\" -> 12000], {\"MSbar\"}, Lookup[#1, \"Status\", None] === \"WeightedGraphCoverageVerified\" & ]; "
+    ],
+    [
+      "Input",
+      "rgzDiagnosticRun[\"MassCompletion\", RGZQQCompleteMassLedger[], {\"MassRegions\", \"RawMass\", \"Weighted\"}, TrueQ[Lookup[#1, \"MassLimitUVIRCertified\", False]] && TrueQ[Lookup[#1, \"ScalelessLedgerComplete\", False]] & ]; "
+    ],
+    [
+      "Section",
+      "5 - Finite reconstruction and conditional certification"
+    ],
+    [
+      "Input",
+      "rgzDiagnosticRun[\"Finite\", RGZQQFiniteAudit[3600, \"CoefficientSeconds\" -> 120], {\"MSbar\"}, Lookup[#1, \"Status\", None] === \"FiniteAssemblyVerified\" & ]; "
+    ],
+    [
+      "Text",
+      "Use the gaugeFile preserved in Start Here. The fallback below uses the prior certificate pointer, when present; the certification command still independently validates source jobs, hashes and payloads. It never upgrades a completion flag."
+    ],
+    [
+      "Input",
+      "If[ !StringQ[gaugeFile], rgzPreviousCert = RGZResult[\"QQCertification\"]; rgzGaugeFiles = If[AssociationQ[rgzPreviousCert], Lookup[rgzPreviousCert, \"EvidenceFiles\", {}], {}]; If[ListQ[rgzGaugeFiles] && Length[rgzGaugeFiles] === 3 && StringQ[rgzGaugeFiles[[2]]], gaugeFile = rgzGaugeFiles[[2]]]]; "
+    ],
+    [
+      "Input",
+      "rgzDiagnosticRun[\"Certification\", If[StringQ[gaugeFile], RGZQQCertification[\"GaugeFile\" -> gaugeFile], RGZQQCertification[]], {\"MassCompletion\", \"Finite\"}, TrueQ[Lookup[#1, \"FullSMatrixVerified\", False]] & ]; "
+    ],
+    [
+      "Section",
+      "6 - Scalar representation, poles, finite equivalence and presentation"
+    ],
+    [
+      "Text",
+      "This independent presentation can run while mass-limit audits are pending. Pole evidence must pass before finite equivalence; finite equivalence must pass before simplification. A failed prerequisite blocks dependent cells rather than producing a cascade of secondary errors."
+    ],
+    [
+      "Input",
+      "rgzDiagnosticRun[\"ScalarFF\", RGZQQScalarFormFactors[3600, \"CoefficientSeconds\" -> 60], {\"LoopFF\"}, MemberQ[{\"ScalarPVCollected\", \"ScalarPVCollectedExactCoefficientsRetained\"}, Lookup[#1, \"Status\", None]] & ]; "
+    ],
+    [
+      "Input",
+      "rgzDiagnosticRun[\"ScalarPole\", RGZQQScalarPoleAudit[3600, \"IntegralSeconds\" -> 60, \"CoefficientSeconds\" -> 120], {\"ScalarFF\", \"UVIR\"}, TrueQ[Lookup[#1, \"CommonRegulatorPolesVerified\", False]] & ]; "
+    ],
+    [
+      "Input",
+      "rgzDiagnosticRun[\"ScalarBasis\", RGZQQScalarBasisAudit[1200], {\"ScalarFF\"}, AssociationQ[#1] & ]; "
+    ],
+    [
+      "Input",
+      "rgzDiagnosticRun[\"ScalarFinite\", RGZQQScalarFiniteAudit[7200, \"CoefficientSeconds\" -> 180], {\"ScalarPole\", \"MSbar\", \"Finite\"}, TrueQ[Lookup[#1, \"FiniteAmplitudeEquivalenceVerified\", False]] & ]; "
+    ],
+    [
+      "Input",
+      "rgzDiagnosticRun[\"ScalarCompact\", RGZQQScalarFiniteSimplify[3600, \"CoefficientSeconds\" -> 120], {\"ScalarFinite\"}, TrueQ[Lookup[#1, \"ExactCoefficientEquivalenceVerified\", False]] & ]; "
+    ],
+    [
+      "Input",
+      "rgzDiagnosticRun[\"ScalarColor\", RGZQQScalarColorSimplify[3600, \"CoefficientSeconds\" -> 120], {\"ScalarCompact\"}, TrueQ[Lookup[#1, \"ColorReconstructionVerified\", False]] & ]; "
+    ],
+    [
+      "Input",
+      "rgzDiagnosticRun[\"ScalarRows\", RGZQQScalarFactorRows[3600, \"RowSeconds\" -> 180], {\"ScalarColor\"}, AssociationQ[#1] & ]; "
+    ],
+    [
+      "Section",
+      "7 - Final state and save"
+    ],
+    [
+      "Input",
+      "RGZReport[RGZIdentityRequirements[]]; rgzDiagnosticState"
+    ],
+    [
+      "Input",
+      "rgzDiagnosticRun[\"SMatrix\", RGZQQSMatrix[], {\"Certification\"}, Lookup[#1, \"Status\", None] === \"CertifiedWithinDeclaredDomain\" & ]; "
+    ],
+    [
+      "Text",
+      "Save also after an incomplete or timed-out audit. Completed checkpoints remain reusable. An incomplete certificate remains incomplete, with its outstanding checks and domain visible."
+    ],
+    [
+      "Subsection",
+      "Save the inputs for the integrated-limit calculation"
+    ],
+    [
+      "Text",
+      "This saves only the current source file selection, not a new verification flag. Complete Start Here section 6, the fixed-gauge amplitude and Diagnostics mass/UV/IR/MSbar checks first. Restart before section 8."
+    ],
+    [
+      "Input",
+      "Get[FileNameJoin[{project,\"Tools\",\"IntegratedRegulatorChecks.wl\"}]]; Get[FileNameJoin[{project,\"Tools\",\"IntegratedRegulatorLimit.wl\"}]]; revisionResult=rgzRevisionSaveInputs[project]; rgzRevisionBrief[revisionResult]"
+    ],
+    [
+      "Input",
+      "RGZReport[RGZSave[]]; "
+    ],
+    [
+      "Section",
+      "8 - Fresh kernel: integrated-limit workspace and saved inputs"
+    ],
+    [
+      "Text",
+      "Save the fixed-gauge workflow and input selection in section 7, then quit the kernel. This section initializes the same Work directory in a new FeynCalc kernel without restoring Session.wxf. New optional results go to Work/Results/IntegratedLimit and retained PV caches stay separate from the earlier production coefficient caches. Missing source calculations must be completed first; no author evidence is substituted."
+    ],
+    [
+      "Input",
+      "project = ParentDirectory[NotebookDirectory[]]; Get[FileNameJoin[{project, \"RGZWorkflow.wl\"}]]; initialization = RGZWorkflow`RGZInitialize[FileNameJoin[{project, \"Work\"}], \"Display\" -> \"Compact\"]; RGZWorkflow`RGZReport[initialization]; If[FailureQ[initialization], Abort[]]; loaded = RGZWorkflow`RGZLoadFeynCalc[]; RGZWorkflow`RGZReport[loaded]; If[FailureQ[loaded], Abort[]]; Get[FileNameJoin[{project, \"Tools\", \"FeynCalcColourCorrection.wl\"}]]; colourCheck = rgzFeynCalcColourCorrection[]; Print[colourCheck]; If[FailureQ[colourCheck], Abort[]]; Get[FileNameJoin[{project, \"Tools\", \"IntegratedRegulatorLimit.wl\"}]];  Get[FileNameJoin[{project,\"Tools\",\"IntegratedRegulatorChecks.wl\"}]];"
+    ],
+    [
+      "Text",
+      "This isolated kernel retains scaleless logarithmic integrals before any PV packet is read. The setting belongs to this dev workspace; return to the fixed-gauge calculation only in a fresh kernel."
+    ],
+    [
+      "Input",
+      "FeynCalc`$KeepLogDivergentScalelessIntegrals = True; "
+    ],
+    [
+      "Input",
+      "sourceWork = FileNameJoin[{project, \"Work\"}]; sourceCache = FileNameJoin[{sourceWork, \"Cache\"}]; revisionOutput = FileNameJoin[{project, \"Work\", \"Results\", \"IntegratedLimit\"}]; classOutput = FileNameJoin[{revisionOutput, \"Classes\"}]; "
+    ],
+    [
+      "Text",
+      "Read the explicit source selection saved in section 7. It identifies this run's fixed-gauge amplitude, symbolic-gauge job, NAV matrix, UV/IR and MSbar packets. The representative-row routine checks their matching source and basis before use."
+    ],
+    [
+      "Input",
+      "msFile=rgzRevisionInput[project,\"MSbarFile\"]; uvFile=rgzRevisionInput[project,\"UVIRFile\"]; representative=rgzRevisionRepresentative[msFile,uvFile,revisionOutput]; rgzRevisionBrief[representative]"
+    ],
+    [
+      "Section",
+      "9 - Representative row, diagram classes and Landau pole accounting"
+    ],
+    [
+      "Text",
+      "Default output is a static summary. Complete expressions remain in the saved .wl/.wxf records. Inspect one object at a time, e.g. row[\"Expressions\"][\"UVPole\"], using an actual name listed in the overview; revisionResult retains the full most recent returned packet. Missing or unresolved checks are not replaced by zero."
+    ],
+    [
+      "Text",
+      "First read the analytic octet/first-spin row: bare D-dimensional PV expression, distinguished poles, local counterterm, finite integral and dimensional rational term. F8=2 Fx in C8=(Cx−Cd/N)/2. This representative row does not alone prove the complete general-gauge identity."
+    ],
+    [
+      "Input",
+      "Get[FileNameJoin[{project,\"Tools\",\"IntegratedRegulatorChecks.wl\"}]]; row=Get[FileNameJoin[{revisionOutput,\"RepresentativeOctetSpin1.wl\"}]]; rgzRevisionRowOverview[row]"
+    ],
+    [
+      "Subsection",
+      "Reconstruct the row from its eight physical contributions"
+    ],
+    [
+      "Text",
+      "Mixed insertion, AV1/2, NAV1/2, Box1/2 and external residues are projected independently with the existing D-dimensional projector. This reads the saved iM; only the mixed insertion receives the stored loop measure. Completed matching projections can be reused. Stop on failure before interpreting a sum."
+    ],
+    [
+      "Input",
+      "sourceDirectory = rgzRevisionInput[project,\"FixedDirectory\"]; classOutput = FileNameJoin[{revisionOutput, \"Classes\"}]; assemblyCheck = rgzRevisionAssembly[sourceDirectory, revisionOutput]; Print[rgzRevisionBrief[assemblyCheck]]; If[FailureQ[assemblyCheck], Abort[]]; classResults = Association[]; Do[classResults[name] = rgzRevisionClass[sourceDirectory, name, classOutput, 1800]; Print[rgzRevisionBrief[classResults[name]]]; If[FailureQ[classResults[name]], Break[]], {name, {\"MixedSelf\", \"AV1\", \"AV2\", \"NAV1\", \"NAV2\", \"Box1\", \"Box2\", \"ExternalResidues\"}}]; "
+    ],
+    [
+      "Input",
+      "projectedSum = rgzRevisionProjectedSum[revisionOutput]; If[FailureQ[projectedSum], Print[projectedSum]; Abort[]]; KeyTake[projectedSum, {\"ProjectedOctetSpin1SumVerified\", \"Dimension\", \"Scope\"}]"
+    ],
+    [
+      "Subsection",
+      "Distinguish represented poles from scaleless transfers"
+    ],
+    [
+      "Text",
+      "Rebuild the class ledger from the original raw-core ledger, then compare the independent pre-PV and post-PV NAV calculations. Do not add a raw transfer twice: the post-PV poles already include that transfer. The following commands reuse existing modules, not a remainder chosen to cancel the total."
+    ],
+    [
+      "Input",
+      "RGZWorkflow`RGZReport[RGZWorkflow`RGZLoadFeynHelpers[]]; revisionResult=rgzRevisionPoleTables[sourceCache, revisionOutput]; rgzRevisionBrief[revisionResult]"
+    ],
+    [
+      "Input",
+      "revisionResult=(rgzRevisionNAVPoleTrace[revisionOutput]); rgzRevisionBrief[revisionResult]"
+    ],
+    [
+      "Text",
+      "A complete eight-class pole table is required. If an older run saved an empty/partial summary but the eight *-poles.wl records are present, run rgzRevisionRebuildPoleTable[revisionOutput] once, then repeat the pole-description check. The difference is computed from the actual summed residues, never assigned to zero."
+    ],
+    [
+      "Input",
+      "revisionResult=(rgzRevisionResolvePoleDescriptions[revisionOutput]); rgzRevisionBrief[revisionResult]"
+    ],
+    [
+      "Input",
+      "poleTable=Get[FileNameJoin[{revisionOutput,\"ClassPoleTransfers.wl\"}]]; rgzRevisionPoleOverview[poleTable]"
+    ],
+    [
+      "Input",
+      "poleTable = Get[FileNameJoin[{revisionOutput, \"ClassPoleTransfers.wl\"}]]; poleTable[\"PoleDescriptionChecks\"]"
+    ],
+    [
+      "Text",
+      "Some individual class transfer entries are intentionally not independently resolved. Read the completed PoleDescriptionChecks and the explicit pre/post-PV trace; a missing per-class transfer is not evidence of a zero. General-gauge mixed self-energy and NAV will be grouped, with that deduction identified in section 12."
+    ],
+    [
+      "Section",
+      "10 - Finite-M Ward reduction and retained hard gauge difference"
+    ],
+    [
+      "Text",
+      "Work at fixed positive alpha and finite positive M before expansion. Retain D, the native complex-pole branches and the scaleless master J0=1/epsilon_UV−1/epsilon_IR through read, evaluation and export. The old M=0 bare gauge result is insufficient for this step."
+    ],
+    [
+      "Input",
+      "revisionResult=(rgzRevisionScalelessReadWrite[project]); rgzRevisionBrief[revisionResult]"
+    ],
+    [
+      "Text",
+      "Generate native finite-M probes only if absent. Existing source-matched probe caches remain reusable. If the action or native source changes, explicitly regenerate and repeat source checks."
+    ],
+    [
+      "Input",
+      "If[ !FileExistsQ[FileNameJoin[{project, \"Work\", \"Cache\", \"FiniteMProbe\", \"finite-M-integrands.wxf\"}]], rgzRevisionPrepareProbes[project]]"
+    ],
+    [
+      "Input",
+      "revisionResult=(rgzRevisionBoxChecks[project]); rgzRevisionBrief[revisionResult]"
+    ],
+    [
+      "Input",
+      "revisionResult=(rgzRevisionAVWard[project]); rgzRevisionBrief[revisionResult]"
+    ],
+    [
+      "Input",
+      "revisionResult=(rgzRevisionLongitudinalResidue[revisionOutput]); rgzRevisionBrief[revisionResult]"
+    ],
+    [
+      "Text",
+      "The AV/external partial sum is displayed as a formula to combine with the box soft term. Its local scope does not certify the remaining amplitude; the later combined check does that independently."
+    ],
+    [
+      "Input",
+      "partial = rgzRevisionFinitePartialGaugeDifference[project]; If[FailureQ[partial], Print[partial]; Abort[]]; revisionResult=KeyTake[Get[FileNameJoin[{revisionOutput, \"FiniteMPartialGaugeDifference.wl\"}]], {\"AVChecks\", \"ExactAVPlusExternalGaugeMinusLandauRelativeToBorn\", \"MSbarLaurentGaugeDifferenceRelativeTo1\", \"Scope\"}]; rgzRevisionBrief[revisionResult]"
+    ],
+    [
+      "Input",
+      "revisionResult=(rgzRevisionCubicSourceCheck[project]); rgzRevisionBrief[revisionResult]"
+    ],
+    [
+      "Input",
+      "revisionResult=(rgzRevisionNAVPrimitiveWard[project]); rgzRevisionBrief[revisionResult]"
+    ],
+    [
+      "Input",
+      "revisionResult=(rgzRevisionNAVConservedKernel[project]); rgzRevisionBrief[revisionResult]"
+    ],
+    [
+      "Text",
+      "The hard sum is the M=0 gauge difference with scaleless information retained, not the complete finite-M amplitude. Integrate the conserved-current NAV kernel and both boxes before checking all eight scalar-master coefficients at symbolic D. Timeouts remain incomplete."
+    ],
+    [
+      "Input",
+      "revisionResult=(rgzRevisionNAVKernelIntegral[project, \"Hard\"]); rgzRevisionBrief[revisionResult]"
+    ],
+    [
+      "Input",
+      "revisionResult=(rgzRevisionBoxHardIntegral[project]); rgzRevisionBrief[revisionResult]"
+    ],
+    [
+      "Input",
+      "revisionResult=(rgzRevisionHardGaugeCheck[project]); rgzRevisionBrief[revisionResult]"
+    ],
+    [
+      "Section",
+      "11 - Soft regions and the order of integration and M limit"
+    ],
+    [
+      "Text",
+      "The finite-minus-hard box endpoints give +a alpha C_A (J_M−J0) Born, cancelling the AV/external difference before the epsilon expansion. The remaining NAV and box kernels must vanish after integration, not merely at fixed loop momentum. Check auxiliary partners, both soft endpoints, UV bounds and the independently matched mixed two-point regions."
+    ],
+    [
+      "Input",
+      "revisionResult=(rgzRevisionNAVSoftXi[project]); rgzRevisionBrief[revisionResult]"
+    ],
+    [
+      "Input",
+      "revisionResult=(rgzRevisionNAVSoftScaling[project]); rgzRevisionBrief[revisionResult]"
+    ],
+    [
+      "Input",
+      "revisionResult=(rgzRevisionBoxSoftMatch[project]); rgzRevisionBrief[revisionResult]"
+    ],
+    [
+      "Input",
+      "revisionResult=(rgzRevisionNAVRegionDegree[project]); rgzRevisionBrief[revisionResult]"
+    ],
+    [
+      "Input",
+      "revisionResult=(rgzRevisionRegulatorBounds[project]); rgzRevisionBrief[revisionResult]"
+    ],
+    [
+      "Input",
+      "revisionResult=(rgzRevisionMixedMassEvidence[project]); rgzRevisionBrief[revisionResult]"
+    ],
+    [
+      "Text",
+      "The subtracted remainder scales as M^(D−3) and is UV integrable near D=4 on the stated nonexceptional Euclidean domain. The mixed-region command checks the actual source, model, symbolic gauge root and unchanged independent evidence before reuse. This does not assert gauge independence of the complete amplitude at finite M."
+    ],
+    [
+      "Subsection",
+      "Supplementary checks: independent poles, uniform bounds and Landau reference"
+    ],
+    [
+      "Text",
+      "These checks supplement the original degree tests. They use the same native sources, keep the mixed and NAV pole extractions independent, and verify the all-angle NAV/subtracted-box majorant. The mixed finite-M uniform remainder and unrestricted threshold continuation remain outside this check. Opposite NAV placement is obtained by exchanging massless external currents, not independent graph generation."
+    ],
+    [
+      "Input",
+      "Get[FileNameJoin[{project,\"Tools\",\"IntegratedRegulatorChecks.wl\"}]]; revisionProbe=FileNameJoin[{project,\"Work\",\"Cache\",\"FiniteMProbe\"}];"
+    ],
+    [
+      "Input",
+      "revisionResult=(rgzRevisionIndependentPoles[revisionProbe,revisionOutput]); rgzRevisionBrief[revisionResult]"
+    ],
+    [
+      "Input",
+      "revisionResult=(rgzRevisionUniformBounds[revisionProbe,revisionOutput]); rgzRevisionBrief[revisionResult]"
+    ],
+    [
+      "Input",
+      "revisionResult=(rgzRevisionLandauReference[project,revisionProbe,rgzRevisionInput[project,\"NAVDirectory\"],revisionOutput]); rgzRevisionBrief[revisionResult]"
+    ],
+    [
+      "Text",
+      "The mixed check uses the exact dimensional incomplete-beta representation to bound the omitted hard and endpoint Taylor terms. It reads the independent raw coefficient bound and the matching region checkpoints; a missing or unsupported item leaves the integrated-limit conclusion incomplete."
+    ],
+    [
+      "Input",
+      "revisionResult=(rgzRevisionMixedRemainder[FileNameJoin[{revisionOutput,\"MixedMassComponentReuse.wl\"}],revisionOutput]); rgzRevisionBrief[revisionResult]"
+    ],
+    [
+      "Input",
+      "revisionResult=(rgzRevisionSupplementaryConclusion[revisionOutput]); rgzRevisionBrief[revisionResult]"
+    ],
+    [
+      "Section",
+      "12 - Separate UV/IR cancellation and amplitude-level MSbar"
+    ],
+    [
+      "Input",
+      "revisionResult=(rgzRevisionGaugePoleTable[project]); rgzRevisionBrief[revisionResult]"
+    ],
+    [
+      "Input",
+      "rgzRevisionShowPoleTable[project]"
+    ],
+    [
+      "Text",
+      "Entries multiply Born/epsilon_UV or Born/epsilon_IR and include g_s^2/(16 pi^2). They are alpha-minus-Landau differences; subtract alpha=1 values to compare with reference gauge 1. Mixed self-energy+NAV is a grouped deduction from the full hard identity and the independently checked other sectors, not an independent off-shell graph table."
+    ],
+    [
+      "Input",
+      "revisionResult=(rgzRevisionOrderOfLimits[project]); rgzRevisionBrief[revisionResult]"
+    ],
+    [
+      "Text",
+      "Conclusion only when all current checks pass: lim(M→0+) [M_alpha^(1)(M)−M_0^(1)(M)]=0; its UV and IR gauge differences vanish separately, and minimal subtraction of the distinguished UV pole preserves that zero difference. The saved finite table is the Landau result; equality in other fixed positive gauges follows after this integrated limit. This is amplitude-level MSbar, not an off-shell determination of every source renormalization constant."
+    ],
+    [
+      "Text",
+      "Domain: Nf=2 massless distinct-flavour scattering; fixed alpha>0, M→0+, nonexceptional spacelike t<0; positive m², mu_RGZ² and m_G⁴; nondegenerate native principal/conjugate poles and the original IR prescription. Keep the mixed-region threshold exclusions. No PT claim, finite-M gauge-invariance claim or automatic production-certificate update. Results are written by the individual commands; the individual functions save their own evidence; do not overwrite the fixed-gauge workflow session with this derivation state. Read Documentation/IntegratedRegulatorLimit.md for the full subtraction identity and evidence provenance."
+    ]
+  ]
+}
