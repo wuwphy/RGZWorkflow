@@ -79,12 +79,14 @@ The checked Nf=2 calculation establishes the gauge-difference result on its stat
 
 ## Corrections inherited from 1.1.1 and 1.1.2
 
-These are two separate sign corrections with different consequences for the ordinary one-loop QQ amplitude. Version 1.1.2 includes the 1.1.1 correction.
+Version 1.1.3 retains both corrections introduced in 1.1.1 and 1.1.2. They have different effects on the conventional one-loop QQ amplitude, as summarized below.
 
 | Version | What was corrected | Effect on the QQ amplitude |
 | --- | --- | --- |
 | [1.1.1](Documentation/Release-1.1.1.md) | The ordered FP ghost–gluon FeynArts class coefficient (`+gs f` to `-gs f`) and the compensating external-ghost ordering normalization in the tree comparison. This was a model/comparison convention error, not the FeynCalc bug below. | The inspected ordinary closed-FP one-loop QQ contribution is unchanged: the AA ghost bubble contains two cubic vertices, so reversing both signs leaves its integrand unchanged. This does not extend to open ghost chains or arbitrary source amplitudes. |
-| [1.1.2](Documentation/Release-1.1.2.md) | A duplicated pattern in FeynCalc `SUNSimplify` can give wrong signs in four-/five-structure-constant contractions. RGZWorkflow verifies and, if needed, corrects the rule in memory before calculation. | The affected mixed-self-energy contributions and the finite QQ amplitude change. The connected gauge difference is preserved; the corrected author run independently finds all 18 symbolic gauge rows zero. |
+| [1.1.2](Documentation/Release-1.1.2.md) | A duplicated pattern in FeynCalc `SUNSimplify` can give wrong signs in four-/five-structure-constant contractions. RGZWorkflow verifies and, if needed, corrects the rule in memory before calculation. | The affected mixed-self-energy contributions change the finite QQ amplitude. In the recorded coefficient comparison, 14 of 144 coefficients change, all in the octet first-spin row; the other seven rows remain unchanged. The corrected calculation independently verifies that the complete M=0 gauge difference vanishes. |
+
+Version 1.1.3 preserves these corrected amplitude formulas and adds checks of separately distinguished gauge-dependent UV/IR poles and integration before the regulator limit.
 
 The 1.1.1 general-gauge ghost-sector UV check agrees with the native FeynRules rule after the correction; it is not a proof of every off-shell mixed RGZ Slavnov–Taylor identity. See [the FP convention review](Documentation/Release-1.1.1.md) for the counterterms, permutations and scope.
 
