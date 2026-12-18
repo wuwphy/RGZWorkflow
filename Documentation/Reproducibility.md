@@ -1,68 +1,47 @@
-# Reproducing the calculation
+# Reproducing the 1.1.3 calculation
 
-Version 1.1.2 uses an empty `Work/` in this release directory. Do not reuse earlier Work caches or session files. `RGZLoadFeynCalc[]` verifies the corrected colour contractions automatically. See [the colour correction](ColourCorrection.md).
+Use the two input-only notebooks in order: [Start Here](<../Examples/RGZWorkflow — Start Here.nb>), then [Diagnostics](<../Examples/RGZWorkflow — Diagnostics.nb>). The source distribution contains no computed Work data. Begin a new release calculation with an empty `Work/`; do not import an earlier release's caches or `Session.wxf`.
 
-The unreleased backend fixes dated 2026-11-06 change calculation-source fingerprints. Historical v1.0.0 certificates and caches remain evidence for that archived source, not for the patched tree. Use a fresh kernel and preferably a separate new Work directory to recompute and certify the corrected source. Explicit graph resumes reject missing or changed environment provenance. Changing the scaleless-preservation switch also selects a different integral/matrix environment; do not combine graph stages from the two conventions.
+## From the action to the bare amplitude
 
-PT candidate tasks also reject live environment changes before skipping or reading completed stages. Reinitialize with `RGZPTStart[]` after changing the integral policy, assumptions or kinematics; only matching-environment results may be imported. Logarithmically divergent scaleless retention uses native TID, while supported shifted massive integrals can use scalar preprocessing with their original mass labels and routing. PT candidate checks remain distinct from full QQ certification.
-
-The 2026-11-07 PT follow-up also binds completed stages to their original expressions and predecessor/result hashes. Old PT stages without these records must be recomputed. Part updates invalidate affected downstream stages and gauge comparisons; a saved comparison is exposed only for its matching current sum. `RGZPTContinueAll` preserves an existing FullMatrix NAV task and its validated packet, and fails if that evidence is unavailable. Select `"NAVMode" -> "AAReplacement"` explicitly to change an existing full-NAV task to that candidate scope; `"NAVPacket"`, `"Mode"`, `"ReferenceGauge"` and `"ComparisonGauge"` can also be supplied explicitly.
-
-Direct gauge-check inputs must be finite, fully evaluated and use the unassigned ``RGZWorkflow`Engine`\[Alpha]`` gauge symbol. Foreign-context alpha symbols and unnormalized parameter placeholders are rejected; normalize them explicitly before calling the checker. Coefficient and resumable-batch caches use the validated v3 policy and do not inherit success from old status labels. A zero residual proves only the supplied expression within its stated conventions, not independent diagram completeness or a full S-matrix theorem.
-
-Start with [Start Here](<../Examples/RGZWorkflow — Start Here.nb>) and continue with [Diagnostics](<../Examples/RGZWorkflow — Diagnostics.nb>). Both distributed notebooks contain inputs only. Historical evaluated copies remain in the local cleanup backup and Work/Review.
-
-| Order | Required calculation |
+| Notebook stage | Mathematical object and check |
 | --- | --- |
-| 1 | FeynRules: tree extraction, vertex export, extra-field quadratic action and action-vertex coverage |
-| 2 | Fresh FeynCalc kernel: propagator, vertex and labelled-permutation comparisons |
-| 3 | Complete mixed matrix and all AV/NAV/box contributions, including external residues |
-| 4 | Pure one-loop D-dimensional form factors and symbolic general-gauge difference |
-| 5 | Preserve the gauge comparison file; restore the fixed Landau/M0 task |
-| 6 | UV/IR analysis, scaleless/PV ledgers, local MSbar counterterms and finite representation |
-| 7 | Tadpole ledger, mass-region matching, raw pole bounds and graph-weighted coverage |
-| 8 | Complete mass ledger, independent finite audit and source-linked certification |
-| 9 | Scalar pole/finite audits, simplification, singlet/octet conversion and 144-coefficient row presentation |
+| Start Here 1 | Export the actual FeynRules model; extract the quadratic action and vertices. |
+| Start Here 2 | Restart in a separate FeynCalc kernel. Verify corrected colour contractions, propagators, vertices and orderings. |
+| Start Here 3–5 | Compute the mixed two-point matrix, conventional QQ contributions and external residues; assemble the bare amplitude and D-dimensional form factors. |
+| Start Here 6 | Independently calculate the symbolic M=0 gauge difference relative to gauge 1. |
+| Start Here 7 | Preserve the gauge evidence and restore the fixed Landau/M=0 task. |
 
-Run each stage only after its prerequisites succeed. A timeout is incomplete evidence. Rerun the same command to reuse completed checkpoints. Weighted assembly also saves T/L components and source-bound prefixes. Its exact scalar shortcut retains full D dependence, compares with the saved source and falls back to the original replay when inapplicable.
+Keep FeynRules and FeynCalc in separate fresh kernels. `RGZLoadFeynCalc[]` automatically verifies the four corrected colour identities; see [the colour correction](ColourCorrection.md). Keep D symbolic through the prescribed reductions. A zero gauge difference tests the complete supplied sum, not an independent hand enumeration of every graph.
 
-The weighted notebook limits match the reference workflow: 144000 seconds overall, 12000 per graph and 600 per integral. These are ceilings, not predicted runtimes. Kernel and required adapter sources must stay compatible with the selected task; never edit verification flags.
+## Poles, subtraction and the integrated regulator limit
 
-The scope is distinct-flavour massless external quarks, two dynamical flavours, alpha=0 and M->0+, with nonzero nondegenerate internal masses and nonexceptional s,t,u=-s-t. Preserve the declared IR conditions, positive renormalization scale squared and common analytic continuation from the Euclidean domain with +i0. See [scope](ModelAndScope.md) and [renormalization](QuarkRenormalization.md).
+Diagnostics 1–7 operates on the completed fixed-gauge calculation. It distinguishes UV and IR poles, tracks scaleless/PV transfers, constructs local MSbar counterterms, and checks mass regions, coefficient bounds, graph-weighted coverage and finite results. Production certification requires its linked evidence; do not edit verification flags.
 
-## Independent reproduction status
+Save the explicit input selection in section 7, then **quit the kernel**. Start Diagnostics 8–12 in a fresh FeynCalc kernel, initialize the same `Work/`, and use the saved selection. Do not restore `Session.wxf` across this boundary. The selection points to this run's fixed and symbolic jobs, native NAV calculation, UV/IR result and MSbar result; it is not an author-specific cache path.
 
-Version 1.0.0 distributes source, input-only notebooks and a compact author-run summary. The author confirms that the local full workflow began with an empty cache; final artifacts were rechecked on 2026-10-28. The initial empty state has no separately recorded machine-verifiable log. Raw author caches are not distributed, and no third-party independent reproduction is claimed. To perform that validation, initialize a new empty Work directory and execute the sequence above without importing existing results. Retain the generated manifests, linked audit evidence, environment/version records, final certificate and exact paper-comparison report. A release-tool or loading test is not a substitute for this calculation.
+| Diagnostics stage | Purpose |
+| --- | --- |
+| 8–9 | Select actual inputs and reconstruct the representative octet/first-spin row from eight diagram classes, including its Landau pole accounting. |
+| 10–11 | Check native finite-M Ward relations, retained hard coefficients, soft matching, independent class poles, all-angle bounds and the Landau reference. |
+| 12 | Control the mixed-master remainder and assemble the source-linked integrated-limit conclusion. |
 
-The 2026-11-07 fixed-denominator update requires `FixedFiniteScalar/2` checkpoint validation and payload hashes. Older fixed checkpoints remain on disk but are recomputed. Prepared coefficient tables also carry a content hash. Fixed PT comparisons carry the same current-candidate identity as the standard PT comparator. These checks do not establish graph or pinch completeness.
+See [the derivation and commands](IntegratedRegulatorLimit.md) for the exact order within these sections. Generated expressions and evidence remain in `Work/Results/IntegratedLimit/`; retained-PV and finite-M caches are separate inside Work. Static notebook summaries omit long expressions from display, not from saved data.
 
-NAV Ward records produced by the 2026-11-07 update carry the `NAVWard/3` policy, an input identity covering the current workflow and transverse source tensor, and a kernel payload hash. Both the original tensor transformation and the polynomial Ward decomposition must reconstruct exactly. Final packet restoration checks every connection against the current NAV matrix. Old unbound records cannot serve as current evidence; source-keyed caches are regenerated while historical calculation directories remain available. These checks do not independently establish physical pinch completeness.
+The result is for the Nf=2 conventional amplitude at fixed alpha>0, nonexceptional spacelike t<0, positive RGZ parameters and nondegenerate poles on the stated branch. The gauge-dependent UV and IR residues vanish separately. The integrated gauge difference tends to zero; regulator independence of the Landau reference then identifies the common limit with the M=0 amplitude. This does not assert gauge independence at finite M, uniformity across singular mass surfaces, or unrestricted threshold continuation. The amplitude-level MSbar statement does not determine every off-shell field/source constant.
 
-The 2026-11-07 legacy AA update applies neutral assumptions and emitted-propagator reconstruction to `RGZLoopSplitFactor`. AA reduction and batch totals reject nested stopped/nonfinite values before any denominator-free polynomial terms are discarded. `RGZGaugeDifference` rejects invalid inputs and foreign gauge symbols. These checks cover the legacy AA entry points and do not certify graph completeness or a physical S matrix.
+## Resuming a calculation
 
-The 2026-11-07 NAV matrix update requires `NAVMatrix/2` connection records bound to their actual converted vertex, field/leg metadata and current workflow, with tensor payload hashes. Quark-line attachments have separate mass-dependent checkpoints and per-operation time limits. Final matrix packets are accepted only when their aggregate tensors, integrands, field sums and counts agree with the individual records and current source identities. Older unbound records are recomputed; historical source-keyed calculation directories remain available. This validates recorded consistency, not independent physical graph completeness.
+Run each stage only after its prerequisites succeed. A timeout or abort is incomplete evidence. Repeat the same command to reuse completed, matching checkpoints; the requested limits are ceilings, not runtime predictions. The self-preparation adapter is loaded automatically by the release. An already stopped kernel can explicitly load `Tools/SelfPreparationResume.wl` before resuming.
 
-The NAV Ward follow-up rejects assigned internal mass labels and reconstructs the actual emitted propagators as well as the abstract fractions. Coalescing candidates are deduplicated; repeated-pole orders still come from the original polynomial. When an external colour factor is present, exactly one common structure constant is accepted. Colour-free compatibility inputs remain supported. Ward policy 2 records require regeneration under policy 3.
+Cache reuse requires the matching model, source, assumptions, integral policy and kinematics. Changing `$KeepLogDivergentScalelessIntegrals` changes the integral environment. When manually reading retained PV expressions, enable it **before reading**, since B0[0,0,0] can otherwise evaluate to zero. Do not add a raw transfer again to post-PV poles that already contain it.
 
-The 2026-11-07 QQ update includes the current scaleless-retention flag, assumptions, TID options and scalar-product definitions in `qqJobFingerprint`. A convention change requires `RGZQQStart` under that convention. Reduced parts use `QQPart/1` provenance binding their actual original integrand (and deferred NAV source), physical loop measure, environment and result hash. Missing or mismatching part provenance is recomputed on reduction and rejected on amplitude assembly; it is not repaired by changing flags. Legacy raw directories remain historical records. Full graph completeness, general-gauge cancellation and mass-region evidence still require their independent calculations.
+A task fingerprint alone does not identify a newly assembled amplitude. `AssemblyInputHash` also binds its actual contributions; after recomputing a contribution, rerun `RGZQQAmplitude[]` before automatic form-factor extraction. A rejected historical packet is not repaired by changing its status.
 
-The scattering self-energy checkpoint update uses `QQSelfCheckpoint/2` records with an inert input snapshot identity and a value hash. Snapshotting resolves supplied data without running the expensive stage; changing a relevant list, index, association value or stage expression invalidates reuse. Assignment-bound local symbols are normalized across kernel runs; known M0/gauge time budgets do not alter physical identity. Input capture, cache reads, stage evaluation and atomic writes each have the requested per-operation time limit; the enclosing task retains its separate total time limit. Legacy/unbound or altered records are recomputed. IO failures return a stopped result and preserve the previous completed file.
+## What the available records establish
 
-## Assembly identity inside one QQ task
+The December 18 integrated-limit calculation passes 15 source-linked conclusion checks, four supplementary requirements and 11 mixed-remainder requirements on the stated domain. The sets overlap in their dependencies. The final release also passed targeted accounting/integrated-limit regressions, Python release checks, source syntax and notebook validation. The earlier complete 31-process regression belongs to its recorded earlier snapshot; it was not rerun in full during packaging. See the release's validation attachment and [remaining physics checks](OpenChecks.md).
 
-A task `Fingerprint` fixes the model/workflow task, but the reduced contributions can change while that task remains active. New bare-amplitude packets therefore record `AssemblyInputHash`, binding the tree graph, mixed self energy, six reduced parts, on-shell residue, gauge/regulator and loop conversion in a fixed order. The form-factor packet carries this identity onward.
+Packaging did not recompute the full amplitude or upgrade its production certificate. No third-party independent full reproduction is claimed. For an independent run, retain the empty-start record, software/dependency versions, manifests, source identities, generated evidence and final certificate. Historical results remain evidence for their own source versions.
 
-Automatic amplitude input, including the default audit reader, checks both identities against the active completed task, for in-memory and disk packets. Recomputing any contribution requires `RGZQQAmplitude[]` again before automatic form factors; an old or unbound packet gives `QQAmplitudeInputsChanged`. This does not require regenerating the diagrams. An explicit File remains an independent historical import and is not thereby certified for the active task. Old files are retained, not silently rewritten or assigned a new identity.
-
-## Self-preparation performance update - 26 November 2026
-
-- Snapshot only the selected matrix entry. Original cache input identities and cached value hashes remain verified; the verified selected-input identity is retained for later reuse.
-- Resume from completed mass-limit sums once their task/source provenance and values verify, including the original fixed-gauge packets behind copied sums. Otherwise continue the original preparation path.
-- Distinguish selection, input validation, input hashing, cache reading and result checking in progress. Reset the cache status for each new checkpoint.
-- Remove the nested Dynamic from self-preparation monitoring. The adapter is outside Kernel to preserve interrupted-task source fingerprints. Physics formulas and certification flags are unchanged.
-
-In an existing stopped kernel, load `Tools/SelfPreparationResume.wl`, then repeat the same preparation command. No kernel restart or cache deletion is required. The new release loads the adapter automatically through `RGZWorkflow.wl`.
-
-## Integrated regulator limit in 1.1.3
-
-After the fixed-gauge audits, save the input selection in Diagnostics section 7 and quit the kernel. Sections 8–12 initialize Work in a fresh FeynCalc kernel without restoring Session. The selected native files, not a fixed author path, supply the representative row and the general-gauge calculation. See [the derivation](IntegratedRegulatorLimit.md). Results remain in Work and do not replace the production certificate. No complete 1.1.3 amplitude rerun is claimed by the source release alone.
+The 1.1.1 ghost convention and 1.1.2 colour correction are retained in 1.1.3. Their distinct effects are summarized in the [README](../README.md); implementation history belongs in the [changelog](../CHANGELOG.md). New PT/background-field and effective-charge research is outside this reproduction route.

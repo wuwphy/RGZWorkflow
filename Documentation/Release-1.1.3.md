@@ -31,4 +31,4 @@ These results apply at fixed positive alpha, nonexceptional spacelike transfer, 
 
 The release assets include the source ZIP, checksums and a validation summary distinguishing current targeted/source checks, the checked calculation records, and the earlier 31-process regression snapshot. That earlier complete regression is not presented as a fresh run on the final snapshot. No full-amplitude recomputation or production-certificate upgrade was performed by the release-packaging operation.
 
-No new PT/background-field continuation, effective-charge, Nf=3 or lattice-fitting research, computed Work data or third-party packages is included. Historical releases are preserved. The 1.1.3 version DOI is pending; the 1.1.2 DOI must not be used as its DOI.
+No new PT/background-field continuation, effective-charge, Nf=3 or lattice-fitting research, computed Work data or third-party packages is included. Historical releases are preserved. The published version DOI is [10.5281/zenodo.25383339](https://doi.org/10.5281/zenodo.25383339). The 1.1.2 DOI identifies the preceding release.

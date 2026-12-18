@@ -40,11 +40,12 @@ For a small derivation before the full run, follow the [quark-bubble walkthrough
 | Citation scope | DOI |
 | --- | --- |
 | RGZWorkflow, all versions (concept DOI) | [10.5281/zenodo.23724291](https://doi.org/10.5281/zenodo.23724291) |
+| Version 1.1.3 | [10.5281/zenodo.25383339](https://doi.org/10.5281/zenodo.25383339) |
 | Version 1.1.2 | [10.5281/zenodo.24564596](https://doi.org/10.5281/zenodo.24564596) |
 | Version 1.1.1 | [10.5281/zenodo.24470745](https://doi.org/10.5281/zenodo.24470745) |
 | Version 1.1.0 | [10.5281/zenodo.24212586](https://doi.org/10.5281/zenodo.24212586) |
 
-The version DOI for 1.1.3 has not yet been assigned. The DOIs above identify historical releases or the project as a whole. Do not cite the 1.1.2 DOI as the DOI of 1.1.3. The software BibTeX below uses the 1.1.3 release URL until its DOI is available.
+Cite the version actually used for the calculation. The concept DOI identifies the project across releases; the 1.1.3 DOI identifies this release.
 
 ```bibtex
 @article{Wu2026RGZ,
@@ -63,6 +64,7 @@ The version DOI for 1.1.3 has not yet been assigned. The DOIs above identify his
   version   = {1.1.3},
   year      = {2026},
   publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25383339},
   url       = {https://github.com/wuwphy/RGZWorkflow/releases/tag/v1.1.3}
 }
 ```
@@ -73,7 +75,7 @@ The two notebooks now separate the physical calculation from its independent int
 
 The optional [integrated-limit tool](Tools/IntegratedRegulatorLimit.wl) uses the actual job and result paths saved by this run. It recomputes box colour/routing evidence rather than relying on undistributed author records. All generated files remain inside `Work/`. There is no third required revision notebook, no saved notebook output in this source distribution, and no new PT/background-field or effective-charge continuation research.
 
-The checked Nf=2 calculation establishes the gauge-difference result on its stated domain, including separately distinguished UV/IR gauge poles and integration before M→0. The mixed-master remainder is controlled using the exact dimensional two-point representation and independently audited coefficient bounds; the final source-linked summary passes all 15 checks. This result does not establish finite-M gauge independence, all off-shell counterterms or a freshly certified 1.1.3 full amplitude. See [the derivation and domain](Documentation/IntegratedRegulatorLimit.md), [release notes](Documentation/Release-1.1.3.md) and the validation report attached to the GitHub release.
+The checked Nf=2 calculation establishes the gauge-difference result on its stated domain, including separately distinguished UV/IR gauge poles and integration before M→0. The mixed-master remainder is controlled using the exact dimensional two-point representation and independently audited coefficient bounds; the final source-linked summary passes all 15 checks. Together with the independently checked regulator independence of the Landau reference, this identifies the common integrated-limit amplitude with the M=0 reference. It does not establish finite-M gauge independence or determine every off-shell counterterm. These derivation checks remain separate from the production certificate; release packaging did not recompute the full amplitude. See [the derivation and domain](Documentation/IntegratedRegulatorLimit.md), [release notes](Documentation/Release-1.1.3.md) and the validation report attached to the GitHub release.
 
 ## Corrections inherited from 1.1.1 and 1.1.2
 
@@ -88,16 +90,26 @@ The 1.1.1 general-gauge ghost-sector UV check agrees with the native FeynRules r
 
 The tested FeynCalc **10.1.0 and 10.2.1 release archives** contain the duplicated rule. The official upstream code fix is [1c5d2d8](https://github.com/FeynCalc/feyncalc/commit/1c5d2d88e9bd08738732486e45b97240ceca808c); [1ee4800](https://github.com/FeynCalc/feyncalc/commit/1ee480093293a01a82b3e365d026808f1d4e1c17) adds regression tests. The checked `hotfix-stable` snapshot contains the fix. A version number alone is insufficient: verify the actual contractions. `RGZLoadFeynCalc[]` automatically calls [the helper](Tools/FeynCalcColourCorrection.wl); four identities must pass. Installed FeynCalc files are never edited. Keep dependencies fixed during an ongoing corrected run; update and verify in a fresh kernel for a subsequent run. Details and mathematical identities are in [ColourCorrection.md](Documentation/ColourCorrection.md).
 
-**The finite amplitude changes, while the gauge difference remains zero.** Some individual gauge-dependent diagrams do change: their correction cancels only after the physical external-leg-weighted sum. This is not an assertion that every gauge-dependent diagram is unaffected, nor a full PT/background-field proof. The corrected author run passes **24/24 certification checks** within the declared IR conditions and branch prescription, with no outstanding checks. See [completed validation and source correspondence](Documentation/ColourCorrectedValidation.md).
+**The finite amplitude changes, while the gauge difference remains zero.** Some individual gauge-dependent diagrams do change: their correction cancels only after the physical external-leg-weighted sum. This is not an assertion that every gauge-dependent diagram is unaffected, nor a full PT/background-field proof. The historical colour-corrected author run passes **24/24 certification checks** within the declared IR conditions and branch prescription, with no outstanding checks. See [completed validation and source correspondence](Documentation/ColourCorrectedValidation.md).
 
-The author confirms that the current results have now been recomputed and validated with **RGZWorkflow 1.1.2**, starting from an empty `Work/`. Cite the 1.1.2 version DOI for these results. The archived validation package attached to the release records the earlier corrected calculation and its exact source correspondence; it is retained unchanged and is not relabelled as evidence from this subsequent release-version run. Historical paper-table equality predates the finite correction and is not claimed for the corrected result.
+For the colour-corrected calculation, the author confirmed recomputation and validation with **RGZWorkflow 1.1.2**, starting from an empty `Work/`. That calculation is associated with the 1.1.2 DOI; cite 1.1.3 when using the present release and its additional checks. The archived validation package attached to the release records the earlier corrected calculation and its exact source correspondence; it is retained unchanged and is not relabelled as evidence from this subsequent release-version run. Historical paper-table equality predates the finite correction and is not claimed for the corrected result.
 
 ### Other implementation changes in 1.1.2
 
 - **Self-preparation and resumption:** [SelfPreparationResume.wl](Tools/SelfPreparationResume.wl) selects one checkpoint input before hashing, reuses verified completed mass-limit sums, and correctly reads the `QQBeforeGauge["QQ"]` snapshot. Read/validation failures propagate, and fallback shares the remaining total time budget. These changes avoid unnecessary matrix replay without changing physical formulas or declaring unfinished results complete.
 - **Progress display:** self-preparation removes a nested `Dynamic` and reports selection, hashing, cache reads and result checks separately. The root loader loads the adapter automatically; existing stopped sessions can load the helper explicitly and resume.
 - **Examples:** Start Here and Diagnostics cover the ordinary QQ calculation. Newly developed PT/effective-charge tools and the PT Ward notebook are excluded from this source revision; existing PT interfaces inherited from 1.1.1 remain available.
-- **Validation and packaging:** The earlier reduced QQ snapshot passed 31/31 process regressions and 3/3 Python release-tool tests. Those results are historical, not a rerun of every test against the final 1.1.3 snapshot. The current release adds nine targeted pole-accounting regressions, notebook/source validation and the source-linked integrated-limit checks; see the attached validation report for their exact scope. The initial package passed 32 checks, including the now-excluded optional PT example; its historical report is retained separately. The release includes compact evidence and source correspondence; source-level regressions and full physical certification have distinct scopes. Public calculation interfaces are retained.
+
+### Validation records and their scope
+
+| Record | What it establishes |
+| --- | --- |
+| Current integrated-limit calculation | 15 source-linked conclusion checks, four supplementary checks and 11 mixed-remainder checks pass on the stated domain. These are related sets of requirements, not 30 independent physical results. |
+| Final release checks | Nine pole-accounting assertions, eight integrated-limit assertions, three Python release-tool tests, syntax checks of 115 source files and validation of both input-only notebooks pass. |
+| Earlier complete regression | 31 process checks passed on the earlier recorded snapshot. This is historical evidence, not a complete regression rerun against the final 1.1.3 snapshot. |
+
+The [release validation attachment](https://github.com/wuwphy/RGZWorkflow/releases/tag/v1.1.3) records these scopes separately. A loading, packaging or targeted regression check does not substitute for a complete physical calculation.
+
 
 Use an **empty `Work/`** for a new release run. Do not copy earlier caches or `Session.wxf`; rerun Start Here sections 1–7 and Diagnostics. Keep FeynRules and FeynCalc in separate kernels. Start Here no longer contains section 8, the author-electronic-reference comparison; the historical table and reader remain available explicitly. See [the complete 1.1.2 notes](Documentation/Release-1.1.2.md) and [change history](CHANGELOG.md).
 

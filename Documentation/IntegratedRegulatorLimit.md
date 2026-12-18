@@ -6,6 +6,8 @@ The current colour-corrected, two-flavour calculation passes the checks recorded
 \lim_{M\to0^+}\bigl[\mathcal M^{(1)}_\alpha(M)-\mathcal M^{(1)}_0(M)\bigr]=0.
 \]
 
+Here delta_{alpha0} means gauge alpha minus Landau gauge at the **same regulator M**; the subscript 0 denotes alpha=0, not M=0.
+
 The finite coefficient table was computed in Landau gauge. The new identity establishes equality to those MSbar coefficients for every fixed positive alpha after the stated integrated regulator limit; individual graph coefficients are still gauge dependent.
 
 The gauge-dependent UV and IR poles cancel separately. Minimal subtraction of the distinguished UV pole therefore preserves the zero gauge difference. Comparing with reference gauge 1 gives the same conclusion by subtracting the Landau differences at alpha and at 1.
@@ -52,7 +54,7 @@ Consequently the integrated finite-minus-hard difference is
 -a\alpha C_A(J_M-J_0)\,\mathcal M_{\rm Born}+o(1)=o(1),
 \]
 
-and the hard gauge difference itself is zero. This establishes the integrated M->0 version of the gauge cancellation on the stated domain.
+and the hard gauge difference itself is zero. This establishes the integrated M->0 version of the gauge cancellation on the stated domain. The independent Landau-reference check then establishes M_alpha(M) -> M_0(0): physical connected graphs at alpha=rho=0 cannot contain the regulator-dependent auxiliary lines. There is no b interaction vertex; each interacting tau vertex supplies at least one xi, while xi connects only to b or tau. The resulting endpoint count excludes an internal tau–tau line. This additional step, rather than gauge cancellation alone, identifies the common amplitude limit.
 
 ## Gauge-dependent pole table
 
@@ -83,13 +85,13 @@ The December 18 calculation passes all 15 source-linked integrated-limit checks,
 
 ## Scaleless retention fix
 
-The dev integral commands retain `$KeepLogDivergentScalelessIntegrals=True` through **reading, evaluation, pole restoration and export**. Enabling it only around TID is insufficient. An actual WXF round trip confirms that reading B0[0,0,0] with the switch disabled yields zero, while reading it enabled retains the master. The relevant dev integrals and AV comparisons were replayed with the corrected scope.
+The integrated-limit commands retain `$KeepLogDivergentScalelessIntegrals=True` through **reading, evaluation, pole restoration and export**. Enabling it only around TID is insufficient. An actual WXF round trip confirms that reading B0[0,0,0] with the switch disabled yields zero, while reading it enabled retains the master. The relevant retained-PV integrals and AV comparisons were replayed with the corrected scope.
 
 Retained PV work uses `Work/Cache/UVIRRetainedPV`, separate from earlier coefficient caches. Enable the switch before manually opening retained PV expressions. No additional raw transfer is added to already transferred post-PV poles.
 
 For the distinction between composite/horizon sources and elementary field renormalization, see [Capri et al., arXiv:1708.01543](https://arxiv.org/abs/1708.01543), Eqs. (113), (120)–(124). The [Nielsen-identity study, arXiv:1611.10077](https://arxiv.org/abs/1611.10077), is background context; the regulated scattering-limit statement above follows from the native calculation and its regions checks, not from that reference alone.
 
-The dev loop stop paths were also checked by injecting a failure into the first NAV-family projection: the expected failure was returned, the completed kernel file was unchanged, and the mathematical definition was restored. This tests stopping behaviour, not another physical identity.
+The integrated-limit stop paths were also checked by injecting a failure into the first NAV-family projection: the expected failure was returned, the completed kernel file was unchanged, and the mathematical definition was restored. This tests stopping behaviour, not another physical identity.
 
 ## Evaluation and checkpoint corrections
 
