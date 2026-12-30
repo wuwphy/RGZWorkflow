@@ -21,3 +21,7 @@ The completed computation used the working development source labelled 1.0.0, wi
 This documents the completed corrected calculation and the reviewed correspondence to 1.1.2. The full pipeline has not separately been executed from the version-labelled release tree. No certificate fingerprint or verification flag has been relabelled. Release-specific regression checks are recorded separately from the completed author calculation.
 
 Historical exact agreement with the pre-correction paper table belongs to the earlier calculation. The finite amplitude changes after this colour correction; historical paper-table equality must not be reused as a claim about the corrected result.
+
+## Revised electronic table synchronization — 30 December 2026
+
+The main-branch `Paper/data/form-factors.wl` is now the author export from the completed 26 November 2026 colour-corrected calculation, with its matching certified source fingerprint, original 144 export checks, 14-coefficient change record and colour-corrected manuscript-snapshot hashes recorded in [provenance](../Paper/provenance.json). This replaces the old reference file on the main branch; tagged releases and their attachments remain unchanged. The reference reader still cannot certify a live task. This data synchronization does not close the independent complete-graph enumeration or other [open checks](OpenChecks.md).

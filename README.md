@@ -113,7 +113,7 @@ For the colour-corrected calculation, the author confirmed recomputation and val
 The [release validation attachment](https://github.com/wuwphy/RGZWorkflow/releases/tag/v1.1.3) records these scopes separately. A loading, packaging or targeted regression check does not substitute for a complete physical calculation.
 
 
-Use an **empty `Work/`** for a new release run. Do not copy earlier caches or `Session.wxf`; rerun Start Here sections 1–7 and Diagnostics. Keep FeynRules and FeynCalc in separate kernels. Start Here no longer contains section 8, the author-electronic-reference comparison; the historical table and reader remain available explicitly. See [the complete 1.1.2 notes](Documentation/Release-1.1.2.md) and [change history](CHANGELOG.md).
+Use an **empty `Work/`** for a new release run. Do not copy earlier caches or `Session.wxf`; rerun Start Here sections 1–7 and Diagnostics. Keep FeynRules and FeynCalc in separate kernels. Start Here no longer contains section 8, the author-electronic-reference comparison. The main-branch [electronic table and provenance](Paper/README.md) now identify the completed colour-corrected author calculation; the pre-correction table remains in tagged releases and Git history. The reader still returns reference-only data and does not certify a live task. See [the complete 1.1.2 notes](Documentation/Release-1.1.2.md) and [change history](CHANGELOG.md).
 
 ## Required files
 
@@ -124,7 +124,7 @@ Use an **empty `Work/`** for a new release run. Do not copy earlier caches or `S
 | `Examples/` | Main calculation and diagnostics notebooks and small physical examples |
 | `Tools/` | Required audit adapters, notebook builder, comparison and validation tools |
 | `Documentation/` | Installation, scope, main API and reproduction sequence |
-| `Paper/` | Inert reference coefficient table and provenance |
+| `Paper/` | Revised colour-corrected reference coefficient table and provenance |
 | `Evidence/` | Compact record of the completed author's run |
 | `Tests/` | Essential loading, audit, reconstruction and filesystem checks |
 

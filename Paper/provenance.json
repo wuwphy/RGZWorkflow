@@ -1,11 +1,10 @@
 {
   "Schema": "RGZPaperCompanion/1",
   "Title": "Gauge-parameter cancellation and finite form factors in one-loop quark scattering in the refined Gribov-Zwanziger framework",
-  "PaperDate": "2026-10-26",
-  "MainPDFSHA256": "4704fef393ced2aae4c26e8bf66f52ef95f00e10fab024b06c873045d43336f2",
-  "SupplementPDFSHA256": "195dfc04b83782d4ece49d11caf6d556ec9f303a2e5ad4675b791e3309a38d24",
-  "FormFactorsSHA256": "ff920d329181c07eefba8785b21d0cbbb84310a7836eeb7a06d6d882dd4cb21e",
-  "SourceKind": "Author-supplied exact electronic table accompanying the referenced PDFs",
+  "MainPDFSHA256": "f45adef1a2d55facfd5b9cbb6dfd4c02cb70627fe445cea18ce05567bd1d2263",
+  "SupplementPDFSHA256": "a6cd19d5e8076ba255e0d3e343c3164840e750e4a2a10e48d9d89172573c6f31",
+  "FormFactorsSHA256": "820aea0452edda2c801f3ad792358e81be6224374dbae6accd39408c24966666",
+  "SourceKind": "Author-exported exact electronic table from the completed colour-corrected calculation",
   "ReferenceOnly": true,
   "ExpectedRows": 8,
   "ExpectedCoefficients": 144,
@@ -22,5 +21,161 @@
   "Normalization": "Prefactors already include the common loop normalization; do not multiply by another 1/(16 Pi^2). All integral mass arguments are squared masses.",
   "Indexing": "Function index j refers to Functions[[j+1]]; j=0 is the rational remainder.",
   "ColorConvention": "ColorID 1 is delta31 delta42; ColorID 2 is T^a31 T^a42, the singlet/octet basis.",
-  "DistributionNote": "Author expressions preserved; GPL SPDX comment prepended."
+  "DistributionNote": "Corrected author table preserved exactly after the SPDX/copyright header. Export provenance retains original hashes and fingerprints; absolute private path prefixes are removed. PDF hashes identify the colour-corrected manuscript snapshot, not an unchecked later manuscript. ReferenceOnly remains true; this update does not certify a live task or independently regenerate all graphs.",
+  "ReferenceRevision": "Colour-corrected author calculation completed 26 November 2026",
+  "ReferenceUpdatedOn": "2026-12-30",
+  "SourceExportSHA256": "2bc6f1da3cd8263a0fc25017c9034ca7abe919b3b304a75f25a5ebee39315b31",
+  "CoefficientBlocksSHA256": "0caede20bba22fc639f42fc6f59c597182f11f8b756a53ad1d26fe0c66f371b3",
+  "ExportValidation": {
+    "ExportChecks": 144,
+    "AllExportChecksPassed": true,
+    "Rows": 8,
+    "FiniteFunctionsIncludingOne": 31,
+    "ScalarIntegrals": 30,
+    "ScalarIntegralCounts": {
+      "FeynCalc`A0": 3,
+      "FeynCalc`B0": 12,
+      "FeynCalc`C0": 9,
+      "FeynCalc`D0": 6
+    },
+    "SourceFingerprint": "41518366765728461228138534301992911700360454831359570550626442297089530416207",
+    "Sources": [
+      {
+        "Role": "Final",
+        "ProjectRelativeFile": "Work-ColourCorrected/Cache/qq-scalar-factored-46e9c5ebef04781bc3be594a9d67deab287c3cd4ac438d38d2b2fdad86519e99/factored.wxf",
+        "SHA256": "d0919be6fb32e089b48d3c66bc943a7250b95d22ffbb5707ed572b59bb1b7591"
+      },
+      {
+        "Role": "Scalar",
+        "ProjectRelativeFile": "Work-ColourCorrected/Cache/qq-scalar-ff-5f9a2b1897395b33ea39bfdaee3c039f6e828f90a0a82e76d75b4e3e11caa6bd/scalar-form-factors-0d56a257d233665f2c8b1552dfaed62b1d176edadd8020860a855827d21019d0.wxf",
+        "SHA256": "7f31784d1710c5e08a049867b24cd9eb5989ab10375aa56146fceb2bec64dd10"
+      },
+      {
+        "Role": "MSbar",
+        "ProjectRelativeFile": "Work-ColourCorrected/Cache/qq-msbar-39930c2d23047a99f4f54a331fecc7bf960d74eb0e73b178e8304c592ddcd126.wxf",
+        "SHA256": "fb98d5906f9360d830ad50fb2c9aaf6d25ea862aa4d45ad2bb89f89a71df0169"
+      },
+      {
+        "Role": "Certificate",
+        "ProjectRelativeFile": "Work-ColourCorrected/Cache/qq-certification-fcc04e6170daf6b2031fd0fcd46b00b2869c20cf129f7f6044d1d4db871faf79.wxf",
+        "SHA256": "c6965ce54cec5c7db6f804280798004d1ca67316d8ac3074dd704ff908afec15"
+      }
+    ],
+    "RowsSummary": [
+      {
+        "ColorID": 1,
+        "SpinID": 1,
+        "Entries": 15
+      },
+      {
+        "ColorID": 2,
+        "SpinID": 1,
+        "Entries": 31
+      },
+      {
+        "ColorID": 1,
+        "SpinID": 2,
+        "Entries": 19
+      },
+      {
+        "ColorID": 2,
+        "SpinID": 2,
+        "Entries": 19
+      },
+      {
+        "ColorID": 1,
+        "SpinID": 3,
+        "Entries": 13
+      },
+      {
+        "ColorID": 2,
+        "SpinID": 3,
+        "Entries": 13
+      },
+      {
+        "ColorID": 1,
+        "SpinID": 4,
+        "Entries": 15
+      },
+      {
+        "ColorID": 2,
+        "SpinID": 4,
+        "Entries": 19
+      }
+    ]
+  },
+  "PreviousReference": {
+    "MainPDFSHA256": "4704fef393ced2aae4c26e8bf66f52ef95f00e10fab024b06c873045d43336f2",
+    "SupplementPDFSHA256": "195dfc04b83782d4ece49d11caf6d556ec9f303a2e5ad4675b791e3309a38d24",
+    "FormFactorsSHA256": "ff920d329181c07eefba8785b21d0cbbb84310a7836eeb7a06d6d882dd4cb21e",
+    "AvailableAt": "https://github.com/wuwphy/RGZWorkflow/tree/v1.1.3/Paper",
+    "Scope": "Pre-colour-correction historical reference; preserved in tagged releases and Git history."
+  },
+  "ManuscriptReference": "Colour-corrected manuscript snapshot; check any later revision against the recorded table hash.",
+  "SourceExportProvenanceSHA256": "d160565b6dfee2c2af61032dedb8eca53a3ab1a75224de69320c030d0a2d4370",
+  "ColourCorrectionComparison": {
+    "IntegralCatalogueIdentical": true,
+    "ChangedCoefficientCount": 14,
+    "Rows": [
+      {
+        "ColorID": 1,
+        "SpinID": 1,
+        "ChangedCoefficients": 0
+      },
+      {
+        "ColorID": 2,
+        "SpinID": 1,
+        "ChangedCoefficients": 14
+      },
+      {
+        "ColorID": 1,
+        "SpinID": 2,
+        "ChangedCoefficients": 0
+      },
+      {
+        "ColorID": 2,
+        "SpinID": 2,
+        "ChangedCoefficients": 0
+      },
+      {
+        "ColorID": 1,
+        "SpinID": 3,
+        "ChangedCoefficients": 0
+      },
+      {
+        "ColorID": 2,
+        "SpinID": 3,
+        "ChangedCoefficients": 0
+      },
+      {
+        "ColorID": 1,
+        "SpinID": 4,
+        "ChangedCoefficients": 0
+      },
+      {
+        "ColorID": 2,
+        "SpinID": 4,
+        "ChangedCoefficients": 0
+      }
+    ],
+    "ChangedFunctionIndices": [
+      0,
+      1,
+      2,
+      3,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "OldSourceFingerprint": "61866098637853011682937170700695746952056475129054070663871584189143318985862",
+    "NewSourceFingerprint": "41518366765728461228138534301992911700360454831359570550626442297089530416207"
+  },
+  "SourceRunEvidence": "../Evidence/colour-corrected-run-2026-11-26.json"
 }

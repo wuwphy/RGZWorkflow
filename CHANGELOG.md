@@ -1,5 +1,11 @@
 # Changes
 
+## Unreleased — revised paper reference, 2026-12-30
+
+- Synchronize the main-branch electronic coefficient table with the completed colour-corrected author calculation and retain the original 144-check author export provenance and matching certified source fingerprint. Exactly 14 coefficients change in the octet first-spin row; the other seven rows and integral catalogue are unchanged.
+- Update manuscript/table hashes and distinguish the current revised reference from the historical pre-correction table preserved in tagged releases.
+- Preserve reference-only loading, existing release assets, production formulas and certificate flags. Complete independent graph enumeration remains an open check.
+
 ## 1.1.3 — 2026-12-18
 
 - Integrate the regulator-limit derivation into the two main notebooks, with explicit current-run inputs and a fresh-kernel boundary.
