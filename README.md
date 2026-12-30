@@ -4,6 +4,7 @@ Wolfram Language source package for tree-level and one-loop quark scattering in 
 
 Companion paper: [*Gauge-parameter cancellation and finite form factors in one-loop quark scattering in the refined Gribov-Zwanziger framework* — arXiv:2610.38463](https://arxiv.org/abs/2610.38463).
 
+[![Version 1.1.4 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25795519.svg)](https://doi.org/10.5281/zenodo.25795519)
 [![All versions DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23724291.svg)](https://doi.org/10.5281/zenodo.23724291)
 
 *If you use RGZWorkflow in your research, please cite the accompanying paper and the Zenodo DOI.* [Copy BibTeX](#citation).
@@ -40,13 +41,13 @@ For a small derivation before the full run, follow the [quark-bubble walkthrough
 | Citation scope | DOI |
 | --- | --- |
 | RGZWorkflow, all versions (concept DOI) | [10.5281/zenodo.23724291](https://doi.org/10.5281/zenodo.23724291) |
-| Version 1.1.4 | Version-specific DOI not yet recorded here; see the [release page](https://github.com/wuwphy/RGZWorkflow/releases/tag/v1.1.4) |
+| Version 1.1.4 | [10.5281/zenodo.25795519](https://doi.org/10.5281/zenodo.25795519) |
 | Version 1.1.3 | [10.5281/zenodo.25383339](https://doi.org/10.5281/zenodo.25383339) |
 | Version 1.1.2 | [10.5281/zenodo.24564596](https://doi.org/10.5281/zenodo.24564596) |
 | Version 1.1.1 | [10.5281/zenodo.24470745](https://doi.org/10.5281/zenodo.24470745) |
 | Version 1.1.0 | [10.5281/zenodo.24212586](https://doi.org/10.5281/zenodo.24212586) |
 
-Cite the version actually used. The concept DOI covers the project across releases. Use the version-specific 1.1.4 DOI once verified; do not substitute the 1.1.3 DOI for it.
+Cite the version actually used. The 1.1.4 DOI is `10.5281/zenodo.25795519`; the concept DOI `10.5281/zenodo.23724291` covers the project across releases. Earlier version DOIs retain their original scope.
 
 ```bibtex
 @article{Wu2026RGZ,
@@ -65,8 +66,7 @@ Cite the version actually used. The concept DOI covers the project across releas
   version   = {1.1.4},
   year      = {2026},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.23724291},
-  note      = {Concept DOI; check the release page for the version-specific DOI},
+  doi       = {10.5281/zenodo.25795519},
   url       = {https://github.com/wuwphy/RGZWorkflow/releases/tag/v1.1.4}
 }
 ```

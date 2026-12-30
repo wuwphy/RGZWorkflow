@@ -99,9 +99,9 @@ reuse or relabel a historical session as a newly verified 1.1.4 calculation.
 
 ## Citation
 
-A version-specific DOI for 1.1.4 has not yet been assigned. The project concept
-DOI is [10.5281/zenodo.23724291](https://doi.org/10.5281/zenodo.23724291).
-The 1.1.3 DOI remains attached to 1.1.3 and is not reassigned to this release.
-The version-specific DOI is assigned by the Zenodo deposit; check the GitHub
-release page for its eventual identifier. The concept DOI above is not a
-version-specific DOI.
+Version 1.1.4: [10.5281/zenodo.25795519](https://doi.org/10.5281/zenodo.25795519).
+This record explicitly identifies the GitHub `v1.1.4` source release.
+
+All versions (concept DOI):
+[10.5281/zenodo.23724291](https://doi.org/10.5281/zenodo.23724291).
+Earlier version DOIs retain their original scope and are not reassigned.

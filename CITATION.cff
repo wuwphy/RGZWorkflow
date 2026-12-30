@@ -3,6 +3,7 @@ message: "Please cite this software release and the external physics/software re
 type: software
 title: RGZWorkflow
 version: 1.1.4
+doi: 10.5281/zenodo.25795519
 date-released: "2026-12-30"
 license: GPL-3.0-or-later
 authors:
