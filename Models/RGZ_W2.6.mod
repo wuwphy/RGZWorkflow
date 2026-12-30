@@ -159,6 +159,9 @@ M$ClassesDescription = {
 GaugeXi[V[1]] = GaugeXi[G];
 GaugeXi[U[1]] = GaugeXi[G];
 
+(* Ordered antighost/ghost rules match native FeynRules export.
+   The external-state permutation sign belongs to the tree comparison,
+   not to the class couplings. See Tests/GhostVertexRules.wls. *)
 M$CouplingMatrices = {
 
   C[-F[1,{c1}], F[1,{c2}], V[1,{a}]] ==
@@ -166,14 +169,14 @@ M$CouplingMatrices = {
   C[-F[2,{c1}], F[2,{c2}], V[1,{a}]] ==
     I Global`FAGS Global`FASUNT[a,c1,c2] {{1,0},{1,0}},
   C[-U[4,{g1}], U[4,{g2}], V[1,{g3}]] ==
-    Global`FAGS Global`FASUNF[g1,g2,g3] {{1,0},{0,0},{0,0},{0,0}},
+    -Global`FAGS Global`FASUNF[g1,g2,g3] {{1,0},{0,0},{0,0},{0,0}},
   C[-U[4,{g1}], U[4,{g2}], S[1,{g3}]] ==
-    I Global`FAGS Global`FASUNF[g1,g2,g3] {{0,0},{0,0},{1,0},{0,0}},
+    -I Global`FAGS Global`FASUNF[g1,g2,g3] {{0,0},{0,0},{1,0},{0,0}},
   C[-U[4,{g1}], U[4,{g2}], S[1,{g3}], S[1,{g4}]] ==
-    -I Global`FAGS^2/2 Global`FASUNF[g1,g2,g3,g4]
+    I Global`FAGS^2/2 Global`FASUNF[g1,g2,g3,g4]
       {{0,0},{0,0},{0,0},{0,0},{1,0},{-1,0},{0,0},{0,0}},
   C[-U[4,{g1}], U[4,{g2}], V[1,{g3}], S[1,{g4}]] ==
-    -Global`FAGS^2 Global`FASUNF[g1,g2,g3,g4] {{0,0},{0,0},{1,0},{0,0}},
+    Global`FAGS^2 Global`FASUNF[g1,g2,g3,g4] {{0,0},{0,0},{1,0},{0,0}},
 
   C[V[1, {g1}], V[1, {g2}]] ==
     {{0, -I*IndexDelta[g1, g2]}, {0, -I*IndexDelta[g1, g2]}, {0, 0}, {0, 0}, {0, 0}},
@@ -368,21 +371,21 @@ C[S[1, {g1}], S[1, {g2}], V[2, {g3, g4}], -V[2, {g5, g6}]] == I*Global`FAGS^2/2 
 
 C[V[1, {g1}], V[2, {g2, g3}], -V[2, {g4, g5}], S[1, {g6}]] == Global`FAGS^2*Global`FASUNF[g1, g6, g4, g2]*IndexDelta[g3, g5] * {{1, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}},
 
-C[-U[3, {g1, g2}], U[3, {g3, g4}], V[1, {g5}]] == -Global`FAGS*Global`FASUNF[g5, g1, g3]*IndexDelta[g2, g4] * {{0, 0}, {0, 0}, {1, 0}, {0, 0}},
+C[-U[3, {g1, g2}], U[3, {g3, g4}], V[1, {g5}]] == Global`FAGS*Global`FASUNF[g5, g1, g3]*IndexDelta[g2, g4] * {{0, 0}, {0, 0}, {1, 0}, {0, 0}},
 
-C[-U[3, {g1, g2}], U[3, {g3, g4}], S[1, {g5}]] == -I*Global`FAGS*Global`FASUNF[g5, g1, g3]*IndexDelta[g2, g4] * {{1, 0}, {0, 0}, {0, 0}, {0, 0}},
+C[-U[3, {g1, g2}], U[3, {g3, g4}], S[1, {g5}]] == I*Global`FAGS*Global`FASUNF[g5, g1, g3]*IndexDelta[g2, g4] * {{1, 0}, {0, 0}, {0, 0}, {0, 0}},
 
-C[-U[3, {g1, g2}], U[3, {g3, g4}], S[1, {g5}], S[1, {g6}]] == I*Global`FAGS^2/2 * Global`FASUNF[g1, g3, g5, g6]*IndexDelta[g2, g4] * {{1, 0}, {-1, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}},
+C[-U[3, {g1, g2}], U[3, {g3, g4}], S[1, {g5}], S[1, {g6}]] == -I*Global`FAGS^2/2 * Global`FASUNF[g1, g3, g5, g6]*IndexDelta[g2, g4] * {{1, 0}, {-1, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}},
 
-C[-U[3, {g1, g2}], U[3, {g3, g4}], V[1, {g5}], S[1, {g6}]] == Global`FAGS^2*Global`FASUNF[g1, g3, g5, g6]*IndexDelta[g2, g4] * {{1, 0}, {0, 0}, {0, 0}, {0, 0}},
+C[-U[3, {g1, g2}], U[3, {g3, g4}], V[1, {g5}], S[1, {g6}]] == -Global`FAGS^2*Global`FASUNF[g1, g3, g5, g6]*IndexDelta[g2, g4] * {{1, 0}, {0, 0}, {0, 0}, {0, 0}},
 
-C[-U[2, {g1, g2}], U[2, {g3, g4}], V[1, {g5}]] == -Global`FAGS*Global`FASUNF[g5, g1, g3]*IndexDelta[g2, g4] * {{0, 0}, {0, 0}, {1, 0}, {0, 0}},
+C[-U[2, {g1, g2}], U[2, {g3, g4}], V[1, {g5}]] == Global`FAGS*Global`FASUNF[g5, g1, g3]*IndexDelta[g2, g4] * {{0, 0}, {0, 0}, {1, 0}, {0, 0}},
 
-C[-U[2, {g1, g2}], U[2, {g3, g4}], S[1, {g5}]] == -I*Global`FAGS*Global`FASUNF[g5, g1, g3]*IndexDelta[g2, g4] * {{1, 0}, {0, 0}, {0, 0}, {0, 0}},
+C[-U[2, {g1, g2}], U[2, {g3, g4}], S[1, {g5}]] == I*Global`FAGS*Global`FASUNF[g5, g1, g3]*IndexDelta[g2, g4] * {{1, 0}, {0, 0}, {0, 0}, {0, 0}},
 
-C[-U[2, {g1, g2}], U[2, {g3, g4}], S[1, {g5}], S[1, {g6}]] == I*Global`FAGS^2/2 * Global`FASUNF[g1, g3, g5, g6]*IndexDelta[g2, g4] * {{1, 0}, {-1, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}},
+C[-U[2, {g1, g2}], U[2, {g3, g4}], S[1, {g5}], S[1, {g6}]] == -I*Global`FAGS^2/2 * Global`FASUNF[g1, g3, g5, g6]*IndexDelta[g2, g4] * {{1, 0}, {-1, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}},
 
-C[-U[2, {g1, g2}], U[2, {g3, g4}], V[1, {g5}], S[1, {g6}]] == Global`FAGS^2*Global`FASUNF[g1, g3, g5, g6]*IndexDelta[g2, g4] * {{1, 0}, {0, 0}, {0, 0}, {0, 0}},
+C[-U[2, {g1, g2}], U[2, {g3, g4}], V[1, {g5}], S[1, {g6}]] == -Global`FAGS^2*Global`FASUNF[g1, g3, g5, g6]*IndexDelta[g2, g4] * {{1, 0}, {0, 0}, {0, 0}, {0, 0}},
 
 C[S[1, {g1}], S[1, {g2}], S[2, {g3}]] == -I*Global`FAGS*Global`FASUNF[g1, g3, g2]/2 * {{0, 0}, {1, 0}, {-1, 0}},
 

@@ -18,3 +18,13 @@ New PT/background-field kernels, mass/kinetic separation, effective charges, Nf=
 ## Resolved implementation findings
 
 Mass-restoration caches now bind actual physical substitutions and validate master/coefficient rows. Graph evaluation validates the loop measure and incomplete results. Amplitude reads bind assembly inputs; prepared self energies validate their source and value. Empty vertex selections return `NotChecked`, and headless startup avoids the diagnosed frontend-only message. The eight-class pole reader rejects partial tables and reconstructs the projection transfer from actual residues. These fixes have targeted regressions; they do not replace the remaining physics work above. Historical details are in the [changelog](../CHANGELOG.md).
+
+The 1.1.4 auxiliary-ghost correction resolves the eta/omega/zeta
+ordered-vertex sign discrepancy through four legs. Direct ordered class/generic
+versus action tests are independent of the external-state normalization; the
+updated examples also cover all thirteen ghost vertices. The earlier four-A-vertex
+comparison reused that normalization and does not independently establish its
+correctness. The double-cubic QQ bubbles are unchanged and the single-quartic
+ones vanish before integration. See [the scoped checks](GhostAndMixedExamples.md#independent-signs-and-external-ordering).
+This does not close the independent complete-graph correspondence or the
+source/off-shell Slavnov–Taylor identity listed above.

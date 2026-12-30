@@ -127,13 +127,14 @@ WolframKernel -script Examples/GhostModelRules.wls
 ```
 
 The first script loads the actual `.fr` through FeynRules, checks the ordered
-quadratic ghost kernels against independent coefficients, and derives the four
-antighost–ghost–A vertices. For the ordinary FP covariance the external BRST
+quadratic ghost kernels against independent coefficients, and derives all thirteen
+three-/four-point ghost interaction vertices: the FP A vertex and four vertices
+for each of eta, omega and zeta (A, xi, xi-xi and A-xi). For the ordinary FP covariance the external BRST
 source `rho` is explicitly set to zero. It does not discard a dynamical mixing
 at nonzero source. Scalar ghosts have kernel `p^2`; auxiliary vector ghosts
 have kernel `-(p^2-mu^2)` with open Lorentz and spectator indices.
 
-The second script loads FeynCalc in a separate process. It creates the four
+The second script loads FeynCalc in a separate process. It creates all thirteen
 vertices using the bundled `.gen/.mod`, converts the actual FeynArts amplitudes,
 and compares them with the freshly exported FeynRules vertices. It also checks
 the model's scalar and auxiliary ordered propagator functions against the
@@ -144,5 +145,41 @@ coupling signs without these conventions is insufficient.
 The two scripts save `ghost-action.wxf` and `ghost-model.wxf` in the temporary
 work directory. Together with `GhostBubble.wls`, these checks connect the
 source-free quadratic action and A-ghost vertices to all four AA ghost bubbles.
-They do not check every ghost–xi interaction, certify the complete diagram set,
-or establish a Slavnov–Taylor identity for the full amplitude.
+They cover the ghost–xi interactions through four legs; they do not certify
+the complete diagram set or establish the full Slavnov–Taylor identity.
+
+### Independent signs and external ordering
+
+The 1.1.4 correction (30 December 2026) reverses the twelve eta/omega/zeta
+interaction couplings, retaining the FP coefficient fixed in 1.1.1. All are
+now in the same antighost-first action convention. It changes neither the
+quadratic action nor the ghost propagators. The previous tree comparison could
+hide a class-sign error behind the external-state ordering sign; the AA bubble
+also cannot detect a uniform cubic-sign reversal because it has two vertices.
+
+`Tests/GhostVertexRules.wls` therefore reconstructs each ordered tensor directly
+from the actual `.mod` coefficient and `.gen` basis and compares it with thirteen
+native FeynRules rules. It does not call `CreateFeynAmp` or the comparison's sign
+normalization. The old auxiliary signs fail this test. By default it uses the
+native fixture in `Tests/fixtures/GhostVertices.wl`. To compare with a fresh action
+export, run it after `GhostActionRules.wls` with the same `RGZ_GHOST_RULE_WORK`.
+
+`Tests/GhostVertexOrdering.wls` separately checks all 150 distinct external
+orders using actual FeynArts amplitudes and Grassmann permutation parity.
+Its normalization is restricted to one matching ghost pair in three-/four-point
+trees; multiple-pair and mixed quark/ghost inputs are not assigned that sign.
+
+The isolated ordinary one-loop QQ amplitude is unchanged. The twelve affected
+ghost bubbles in the mixed matrix each contain two cubic vertices, giving
+`(-1)^2=1`. The nine quartic ghost tadpoles in A-xi, xi-A and xi-xi contain
+`f[a,a,e]=0` before any integration; no scaleless UV/IR information is discarded.
+`Tests/GhostAmplitudeSigns.wls` regenerates these routes in temporary Work and
+checks their raw colour zeros and both projections. `GhostBubble.wls` retains
+the four independent tensor/projection/integral comparisons. AV, boxes, quark
+residues and the ordinary bosonic NAV have no additional affected ghost vertex.
+This argument does not cover open ghost chains, source amplitudes or higher loops.
+
+The older four-vertex action/model example reused the tree-comparison
+normalization and was not an independent validation of that normalization.
+Historical passing reports retain that limited scope. Restart the kernel when
+using the changed source and preserve historical source/cache identities.

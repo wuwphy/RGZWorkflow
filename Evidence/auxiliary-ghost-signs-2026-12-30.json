@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-30",
+  "scope": "Auxiliary-ghost vertex and external-ordering correction included in release 1.1.4; targeted pre-packaging checks, not full-amplitude certification.",
+  "FeynRules_version": "2.3.49",
+  "changed_auxiliary_couplings": 12,
+  "FP_1_1_1_coupling_retained": true,
+  "quadratic_action_and_propagators_unchanged": true,
+  "checks": [
+    {
+      "script": "Tests/GhostVertexRules.wls",
+      "passed": true,
+      "ordered_vertices": 13,
+      "old_auxiliary_signs_rejected": true,
+      "fixture_source_binding": true,
+      "log_sha256": "0fc98646a065f6232abb523ced405055b6985d1cb3ceea97522dab6f8a32ea96"
+    },
+    {
+      "script": "Tests/GhostVertexOrdering.wls",
+      "passed": true,
+      "distinct_external_orders": 150,
+      "multiple_pair_rule_not_applied": true,
+      "log_sha256": "53153a5ed02df1bc57dbe77ecf696307d9ce3f9b628fd8526adfd0dbb5c14292"
+    },
+    {
+      "script": "Tests/GhostAmplitudeSigns.wls",
+      "passed": true,
+      "regenerated_affected_bubbles": 12,
+      "regenerated_quartic_tadpoles": 9,
+      "tadpoles_zero_before_integration": true,
+      "log_sha256": "fa27836318f789ca1ab44b56abbeffe30a7b5172e5b4cdbb29ffcc45758f1df5"
+    },
+    {
+      "script": "Examples/GhostBubble.wls",
+      "passed": true,
+      "ghost_classes": 4,
+      "tensor_projection_and_integral": true,
+      "log_sha256": "a1bd61d159601827c3d2a1b9fcc110518df70e3db5192ff4baa2dde18c399f23"
+    },
+    {
+      "script": "Examples/GhostActionRules.wls",
+      "passed": true,
+      "fresh_FeynRules_action_export": true,
+      "log_sha256": "22bfaa58d43488a3e67284572285ec0fa22fef8b26308c3ebeef37a8be8844c7"
+    },
+    {
+      "script": "Examples/GhostModelRules.wls",
+      "passed": true,
+      "fresh_export_compared_in_separate_FeynCalc_kernel": true,
+      "log_sha256": "7ebcf0f2fd774b088c72701a8a90b04a63b9a8058e9c0702592801cbf5678ef3"
+    }
+  ],
+  "source_sha256": {
+    "Models/RGZ_W2.6.fr": "163f8fbecb7f0a71b2816929b0489dfac7f85c8c9515b5d46902fe0c44fb87d8",
+    "Models/RGZ_W2.6.gen": "0a8dbc5d428a3484a3574fa8da7af8bcc436d66d9fb5df7d136c348d3e7d411a",
+    "Models/RGZ_W2.6.mod": "bb007acd2d8e4b3f53afb61ba9fa544e30163c9f3216be43fa7ac42e12a76d46",
+    "Kernel/Tree/VertexRules.wl": "e93adf07d561acdcbd4f37061b61fbc38ec3b30c6eb77b7bd107e815f3a426fc",
+    "Tests/GhostVertexRules.wls": "27d1e4de3e8ffbb4841182811ee361ee4e1b1d9f937ab17c322fb09d98690790",
+    "Tests/GhostVertexOrdering.wls": "6132f9dc32352e4f0098f9b38ad77389019a3e5568b0e5d233106ebb2f3d2598",
+    "Tests/GhostAmplitudeSigns.wls": "fa0c4fc7e98478355c45d57c8a11a9015631bfbbc7d87a076b09fe56f75268fd",
+    "Tests/FPGhostConvention.wls": "b7bca453caa6353ce502bcc392bb75fe24c00885f3dc9493da35e9455920bddf",
+    "Tests/fixtures/GhostVertices.wl": "22c795667de02d5f9a91b2fd086c74477ae99a8e6e811dfa0bc9b69ad5ca2ec6",
+    "Examples/GhostActionRules.wls": "19f5b3c9499aa98d5effe0a5a289e458fc1a1defd44f50afb1009bd26768474b",
+    "Examples/GhostModelRules.wls": "85c99241959d2db93299ec802a5730b0e610f80c9d78907ffc77c4e77a556ec4",
+    "Examples/GhostBubble.wls": "cad74d422901762f1d6850091e94e9739f0c86bf76192801dea859746144764b"
+  },
+  "ordinary_one_loop_QQ_amplitude": "Unchanged by exact double-cubic sign parity and raw colour-zero single-quartic tadpoles. AV, boxes, residues and bosonic NAV have no additional affected vertex.",
+  "full_amplitude_recomputed": false,
+  "full_test_suite_run": false,
+  "production_Work_modified": false,
+  "historical_releases_modified": false,
+  "certification_flags_modified": false,
+  "limitations": [
+    "No validation of open ghost/source amplitudes or higher loops.",
+    "Historical caches retain their original model/source identity; they are not relabelled as current-source computations."
+  ]
+}

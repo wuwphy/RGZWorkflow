@@ -1,13 +1,19 @@
-Notebook[{Cell["RGZWorkflow 1.1.3 \[LongDash] Start Here", "Title"], 
+Notebook[{Cell["RGZWorkflow 1.1.4 \[LongDash] Start Here", "Title"], 
   Cell["Main calculation: exported action and rules \[RightArrow] tree checks \
 \[RightArrow] mixed one-loop matrix \[RightArrow] complete bare QQ amplitude \
-\[RightArrow] D-dimensional form factors. Version 1.1.3. The current model \
+\[RightArrow] D-dimensional form factors. Version 1.1.4. The current model \
 has two dynamical quark flavours and massless distinct-flavour external \
 quarks. Start in a fresh kernel. Renormalization, representative analytic \
 rows, separated poles and the integrated regulator limit belong to \
-Diagnostics.", "Text"], Cell["1 - FeynRules: export the actual model", 
-   "Section"], Cell["Run in a fresh kernel. Install FeynRules externally and \
-set RGZ_FEYNRULES_DIRECTORY if needed. Keep FeynCalc in a separate kernel.", 
+Diagnostics.", "Text"], Cell["Version 1.1.4 aligns the eta, omega and zeta \
+interaction signs with the ordered action and separates the external \
+ghost-pair ordering sign in tree comparisons. Independent ordered-tensor and \
+permutation checks are supplied in Tests. This isolated correction leaves the \
+ordinary one-loop QQ amplitude unchanged; see Documentation/Release-1.1.4.md. \
+Use a fresh kernel and a new empty Work directory.", "Text"], 
+  Cell["1 - FeynRules: export the actual model", "Section"], 
+  Cell["Run in a fresh kernel. Install FeynRules externally and set \
+RGZ_FEYNRULES_DIRECTORY if needed. Keep FeynCalc in a separate kernel.", 
    "Text"], 
   Cell[BoxData[RowBox[{RowBox[{"project", "=", 
         RowBox[{"ParentDirectory", "[", RowBox[{"NotebookDirectory", "[", 

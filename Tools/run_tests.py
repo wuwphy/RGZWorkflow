@@ -5,7 +5,7 @@ import argparse, datetime, hashlib, json, os, pathlib, re, subprocess, sys, temp
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 SUITES={
  'core':['RunTests.wls','DiagnosticsCompatibility.wls','DiagnosticsNotebook.wls','PoleDescriptionAccounting.wls','PaperResult.wls','EvidenceValidation.wls'],
- 'algebra':['QQShiftedPoles.wls','PreparationBoundaries.wls','AssemblyIdentitySafety.wls','GhostBubbleExample.wls','MixedTadpoleExample.wls','QuarkBubbleExample.wls','EvaluateGraphsSafety.wls','MassRestorationSafety.wls','MainRoute.wls','WeightedAuditResume.wls','WeightedScalarIdentity.wls','MixedBackendSafety.wls','PTContinuationSafety.wls','GaugeCheckSafety.wls','PTProvenanceSafety.wls','FixedDenominatorSafety.wls','NAVPinchSafety.wls','AALoopSafety.wls','NAVMatrixSafety.wls','QQScatteringSafety.wls','ScatteringCheckpointSafety.wls','SelfPreparationResume.wls','IntegratedRegulatorLimit.wls'],
+ 'algebra':['GhostVertexRules.wls','GhostVertexOrdering.wls','GhostAmplitudeSigns.wls','QQShiftedPoles.wls','PreparationBoundaries.wls','AssemblyIdentitySafety.wls','GhostBubbleExample.wls','MixedTadpoleExample.wls','QuarkBubbleExample.wls','EvaluateGraphsSafety.wls','MassRestorationSafety.wls','MainRoute.wls','WeightedAuditResume.wls','WeightedScalarIdentity.wls','MixedBackendSafety.wls','PTContinuationSafety.wls','GaugeCheckSafety.wls','PTProvenanceSafety.wls','FixedDenominatorSafety.wls','NAVPinchSafety.wls','AALoopSafety.wls','NAVMatrixSafety.wls','QQScatteringSafety.wls','ScatteringCheckpointSafety.wls','SelfPreparationResume.wls','IntegratedRegulatorLimit.wls'],
 }
 
 def work_is_isolated(work):
@@ -40,7 +40,7 @@ def main():
   return re.sub(r'/private/var/' + r'folders/[^\s,\]\}"<>]+','${TEMP}',text)
  snapshot=source_snapshot()
  (out/'source.json').write_text(json.dumps(snapshot,indent=2)+'\n')
- report={'source_sha256':snapshot['sha256'],'release':'1.1.3','suite':args.suite,'date_utc':stamp,'tests':[],'production_data_used':False,'full_amplitude_recomputed':False}
+ report={'source_sha256':snapshot['sha256'],'release':'1.1.4','suite':args.suite,'date_utc':stamp,'tests':[],'production_data_used':False,'full_amplitude_recomputed':False}
  tests=[("environment","Tools/record_environment.wls")]
  for suite in suites:
   tests.extend((suite,'Tests/'+f) for f in SUITES[suite])
@@ -49,7 +49,7 @@ def main():
  for suite,rel in tests:
   start=time.monotonic();print(f'RUN {suite}: {rel}',flush=True)
   try:
-   proc=subprocess.run([args.kernel,'-script',str(ROOT/rel)],cwd=ROOT,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=args.timeout)
+   proc=subprocess.run([args.kernel,'-noinit','-noprompt','-script',str(ROOT/rel)],cwd=ROOT,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=args.timeout)
    code=proc.returncode;text=proc.stdout
   except subprocess.TimeoutExpired as e:
    code=124;text=e.stdout or ''

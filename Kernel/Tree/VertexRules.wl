@@ -14,7 +14,7 @@
 
 
 
-(* ============================================================*)ClearAll[rgzBase,rgzModel,rgzRawFile,rgzFindFile,rgzRaw,rgzIDs,rgzFRFC,rgzName,rgzLabel,rgzType,rgzP,rgzColor,rgzGribov,rgzLorentz,rgzDelta,rgzFRToFC,rgzFieldName,rgzDisplayField,rgzFAField,rgzDropIndexSums,rgzPrepareFA,rgzNormalizeFA,rgzNormalizeGribov,rgzReduce,rgzCheckOne,rgzShow,rgzTop3,rgzTop4,rgzMom,rgzHand,rgzResults,rgzSummary,rgzNotCompared,rgzMismatch];
+(* ============================================================*)ClearAll[rgzSingleGhostPairQ,rgzBase,rgzModel,rgzRawFile,rgzFindFile,rgzRaw,rgzIDs,rgzFRFC,rgzName,rgzLabel,rgzType,rgzP,rgzColor,rgzGribov,rgzLorentz,rgzDelta,rgzFRToFC,rgzFieldName,rgzDisplayField,rgzFAField,rgzDropIndexSums,rgzPrepareFA,rgzNormalizeFA,rgzNormalizeGribov,rgzReduce,rgzCheckOne,rgzShow,rgzTop3,rgzTop4,rgzMom,rgzHand,rgzResults,rgzSummary,rgzNotCompared,rgzMismatch];
 
 Clear[p,k,l,r,p1,p2,p3,p4,rgzHandColor];
 
@@ -158,12 +158,20 @@ FullSimplify[SUNSimplify[z]]];
    in CreateFeynAmp. Remove that sign for comparison to an all-incoming
    ordered functional derivative; the class coupling itself stays +I gs,
    independently confirmed by the native FeynRules FA exporter. *)
-(* A single external FP antighost/ghost pair has a separate external-state
-   ordering sign when compared with the ordered FR functional derivative.
-   Keep the native-export class coupling in the model; normalize only this
-   three-point comparison. No universal sign for other ghost classes. *)
+(* For these three-/four-point trees, one matching external ghost pair
+   contributes the same external-state ordering sign as the FP pair.
+   The class couplings are fixed independently from the ordered action;
+   Tests/GhostVertexRules.wls does not call this normalization.
+   Do not extend this rule to multiple pairs or quark/ghost mixtures. *)
+rgzSingleGhostPairQ[names_List] := Module[{ghosts,pairs},
+ pairs={{"cbar","c"},{"etabar","eta"},{"ωbar","ω"},{"ζbar","ζ"}};
+ ghosts=Select[names,MemberQ[Flatten[pairs],#]&];
+ MemberQ[{3,4},Length[names]] && MemberQ[Sort /@ pairs,Sort[ghosts]] &&
+  FreeQ[names,"Q1"|"Q1bar"|"Q2"|"Q2bar"]
+];
 rgzVertexAmplitudeNormalize[amp_,names_] := Which[
- Sort[names]===Sort[{"cbar","c","A"}],-amp,
+ rgzSingleGhostPairQ[names],-amp,
+ FreeQ[names,"c"|"cbar"|"eta"|"etabar"|"ω"|"ωbar"|"ζ"|"ζbar"] &&
  AnyTrue[names,MemberQ[{"Q1","Q1bar","Q2","Q2bar"},#]&],
  -DiracSimplify[DotSimplify[DiracSubstitute67[amp]],DiracEquation->False,SirlinSimplify->False],
  True,amp];

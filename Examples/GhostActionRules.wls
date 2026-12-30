@@ -11,13 +11,13 @@ If[$Context=!="RGZWorkflow`Engine`",With[{script=$InputFileName,project=Director
  RGZWorkflow`Private`engineEvaluation[Get[script]]];Exit[1]];
  rgzGhostQuadratic=Append[Select[rgzExtraRows,MemberQ[{"eta","omega","zeta"},#["Field"]]&],
   Block[{rho=0},rgzExtraGhostRow[c,cbar,"c",1,0,"delta_adjoint"]]];
- rgzGhostCubic=Flatten[Table[FeynmanRules[Evaluate[Symbol["RGZWorkflow`Engine`"<>rgzSector]],
-  FlavorExpand->False,MinParticles->3,MaxParticles->3,ScreenOutput->False],
+ rgzGhostVertices=Flatten[Table[FeynmanRules[Evaluate[Symbol["RGZWorkflow`Engine`"<>rgzSector]],
+  FlavorExpand->False,MinParticles->3,MaxParticles->4,ScreenOutput->False],
   {rgzSector,{"Lghost","Lomega","Lzeta","Leta"}}],1];
- rgzGhostCubic=Select[rgzGhostCubic,MemberQ[#[[1,All,1]],A]&];
- Export[FileNameJoin[{RGZWorkflow`Private`dataDirectory[],"RGZ_all_raw.wxf"}],rgzGhostCubic,"WXF"];
- rgzGhostPassed=Length[rgzGhostCubic]===4&&And@@Flatten[Values[#["Checks"]]&/@rgzGhostQuadratic];
+ rgzGhostCubic=Select[rgzGhostVertices,Length[#[[1]]]===3&&MemberQ[#[[1,All,1]],A]&];
+ Export[FileNameJoin[{RGZWorkflow`Private`dataDirectory[],"RGZ_all_raw.wxf"}],rgzGhostVertices,"WXF"];
+ rgzGhostPassed=Length[rgzGhostVertices]===13&&Length[rgzGhostCubic]===4&&And@@Flatten[Values[#["Checks"]]&/@rgzGhostQuadratic];
  Export[FileNameJoin[{Environment["RGZ_GHOST_RULE_WORK"],"ghost-action.wxf"}],<|"QuadraticRows"->rgzGhostQuadratic,
- "CubicRules"->rgzGhostCubic,"FeynRulesVersion"->FR$VersionNumber,"Passed"->rgzGhostPassed|>,"WXF"];
- Print["Ghost action kernels and four A-ghost vertices: ",rgzGhostPassed];
+ "CubicRules"->rgzGhostCubic,"InteractionRules"->rgzGhostVertices,"FeynRulesVersion"->FR$VersionNumber,"Passed"->rgzGhostPassed|>,"WXF"];
+ Print["Ghost action kernels and thirteen ghost interaction vertices: ",rgzGhostPassed];
  Exit[If[TrueQ[rgzGhostPassed],0,1]];

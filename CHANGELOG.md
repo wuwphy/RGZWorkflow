@@ -1,6 +1,18 @@
 # Changes
 
-## Unreleased — revised paper reference, 2026-12-30
+## 1.1.4 — 2026-12-30
+
+- Run release regressions with `-noinit -noprompt`, isolating them from local Wolfram startup configuration.
+- Align all twelve eta/omega/zeta three- and four-point class couplings with the ordered action and an independent native FeynRules export. Keep the FP rule corrected in 1.1.1. The quadratic action and ghost propagators are unchanged.
+- Separate the external-state sign for one matching ghost pair in three-/four-point tree comparisons. Do not apply this rule to multiple pairs or quark/ghost mixtures.
+- Add an exact action-fixture versus class/generic-tensor regression independent of the amplitude normalization, including rejection of the old signs; check all 150 distinct external orders. Expand the fresh FeynRules/FeynCalc example from four A vertices to all thirteen supported ghost interaction vertices.
+- The ordinary one-loop physical QQ amplitude is unchanged by this isolated correction: twelve affected double-cubic ghost bubbles have even sign parity, while nine single-quartic ghost tadpoles vanish by colour antisymmetry before integration. This is distinct from the finite-amplitude-changing FeynCalc colour correction in 1.1.2. Open ghost/source amplitudes and higher loops are not covered by this invariance.
+- Existing Work data, historical releases and certification flags are not rewritten. Start a fresh kernel for the changed model; do not relabel old caches as newly computed results.
+
+- Include the colour-corrected paper reference synchronized on main after 1.1.3. This is packaging of an already corrected result, not another change to the QQ amplitude.
+- See [release notes](Documentation/Release-1.1.4.md).
+
+## Revised paper-reference synchronization — 2026-12-30
 
 - Synchronize the main-branch electronic coefficient table with the completed colour-corrected author calculation and retain the original 144-check author export provenance and matching certified source fingerprint. Exactly 14 coefficients change in the octet first-spin row; the other seven rows and integral catalogue are unchanged.
 - Update manuscript/table hashes and distinguish the current revised reference from the historical pre-correction table preserved in tagged releases.

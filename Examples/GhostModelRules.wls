@@ -16,7 +16,7 @@ rgzGhostPropChecks={
  RGZUPropagator[0,rgzTestMomentum,rgzTestL1,rgzTestL2]===I FeynArts`FAPropagatorDenominator[rgzTestMomentum,0],
  RGZUPropagator[RGZAuxiliaryMass,rgzTestMomentum,rgzTestL1,rgzTestL2]===
  -I Global`FAMetricTensor[rgzTestL1,rgzTestL2] FeynArts`FAPropagatorDenominator[rgzTestMomentum,\[Mu]]};
-rgzGhostModelPassed=Length[rgzGhostComparisons]===4&&And@@rgzGhostPropChecks&&AllTrue[rgzGhostComparisons,TrueQ[#["FA-FR"]===0]&];
+rgzGhostModelPassed=Length[rgzGhostComparisons]===13&&And@@rgzGhostPropChecks&&AllTrue[rgzGhostComparisons,TrueQ[#["FA-FR"]===0]&];
 Export[FileNameJoin[{Environment["RGZ_GHOST_RULE_WORK"],"ghost-model.wxf"}],
  <|"VertexComparisons"->rgzGhostComparisons,"PropagatorChecks"->rgzGhostPropChecks,"Passed"->rgzGhostModelPassed|>,"WXF"];
 Print["Action to actual FA ghost rules: ",rgzGhostModelPassed];Exit[If[TrueQ[rgzGhostModelPassed],0,1]];

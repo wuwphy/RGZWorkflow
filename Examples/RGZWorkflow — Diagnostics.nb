@@ -1,4 +1,4 @@
-Notebook[{Cell["RGZWorkflow 1.1.3 \[LongDash] Diagnostics", "Title"], 
+Notebook[{Cell["RGZWorkflow 1.1.4 \[LongDash] Diagnostics", "Title"], 
   Cell["Reading order: sections 1\[Dash]7 diagnose and save the fixed \
 Landau/M=0 calculation. Sections 8\[Dash]12 then derive the general-gauge, \
 separated-pole and integrated M\[RightArrow]0 statements in a fresh, isolated \

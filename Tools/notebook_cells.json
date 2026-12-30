@@ -2,11 +2,15 @@
   "RGZWorkflow — Start Here.nb": [
     [
       "Title",
-      "RGZWorkflow 1.1.3 — Start Here"
+      "RGZWorkflow 1.1.4 — Start Here"
     ],
     [
       "Text",
-      "Main calculation: exported action and rules → tree checks → mixed one-loop matrix → complete bare QQ amplitude → D-dimensional form factors. Version 1.1.3. The current model has two dynamical quark flavours and massless distinct-flavour external quarks. Start in a fresh kernel. Renormalization, representative analytic rows, separated poles and the integrated regulator limit belong to Diagnostics."
+      "Main calculation: exported action and rules → tree checks → mixed one-loop matrix → complete bare QQ amplitude → D-dimensional form factors. Version 1.1.4. The current model has two dynamical quark flavours and massless distinct-flavour external quarks. Start in a fresh kernel. Renormalization, representative analytic rows, separated poles and the integrated regulator limit belong to Diagnostics."
+    ],
+    [
+      "Text",
+      "Version 1.1.4 aligns the eta, omega and zeta interaction signs with the ordered action and separates the external ghost-pair ordering sign in tree comparisons. Independent ordered-tensor and permutation checks are supplied in Tests. This isolated correction leaves the ordinary one-loop QQ amplitude unchanged; see Documentation/Release-1.1.4.md. Use a fresh kernel and a new empty Work directory."
     ],
     [
       "Section",
@@ -232,7 +236,7 @@
   "RGZWorkflow — Diagnostics.nb": [
     [
       "Title",
-      "RGZWorkflow 1.1.3 — Diagnostics"
+      "RGZWorkflow 1.1.4 — Diagnostics"
     ],
     [
       "Text",
